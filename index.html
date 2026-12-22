@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWS (Sovan Web Studio) — Website Prompt Builder Pro</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              850: '#064e3b',
+              900: '#065f46',
+              950: '#022c22',
+            },
+            gold: {
+              400: '#eab308',
+              500: '#d4af37',
+              600: '#b8860b',
+              700: '#9a7008',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            bengali: ['"Hind Siliguri"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons (exact version, query-free) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(6, 95, 70, 0.25); border-radius: 99px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.3); }
+
+    .accordion-content {
+      display: block;
+      transition: opacity 0.18s ease-out;
+    }
+    .accordion-content.collapsed {
+      display: none;
+    }
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .prompt-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.6;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #022c22;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #e0be4a 0%, #c99714 100%);
+    }
+    @keyframes syncPulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+    .sync-flash {
+      animation: syncPulse 0.65s ease-out;
+    }
+    .drop-active {
+      border-color: #d4af37 !important;
+      background-color: rgba(212, 175, 55, 0.1) !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-50 glass-nav bg-emerald-900/95 dark:bg-slate-900/95 text-white border-b border-emerald-800/60 dark:border-slate-800 shadow-lg">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Logo (Custom Geometric SVG for SWS) -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 p-0.5 shadow-md flex items-center justify-center">
+          <svg viewBox="0 0 40 40" class="w-full h-full rounded-[10px] bg-emerald-950" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 5L33 12.5V27.5L20 35L7 27.5V12.5L20 5Z" stroke="#d4af37" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M13 15.5L20 11.5L27 15.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 24.5L20 28.5L27 24.5" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="2.8" fill="#d4af37"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-sm sm:text-lg tracking-tight text-white">SWS</span>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-400 border border-gold-500/30">Pro v2</span>
+          </div>
+          <p class="text-[11px] text-emerald-100/80 dark:text-slate-400 hidden sm:block">Sovan Web Studio — Prompt Builder</p>
+        </div>
+      </div>
+
+      <!-- Center Tab Switcher -->
+      <nav class="flex items-center bg-emerald-950/60 dark:bg-slate-800/80 p-1 rounded-xl border border-emerald-700/50 dark:border-slate-700">
+        <button id="tabBuilderBtn" type="button" onclick="switchTab('builder')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gold-500 text-emerald-950 shadow-sm whitespace-nowrap">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span>Builder</span>
+        </button>
+        <button id="tabLibraryBtn" type="button" onclick="switchTab('library')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all text-emerald-100 hover:text-white whitespace-nowrap">
+          <i data-lucide="library" class="w-4 h-4"></i>
+          <span>1,200+ Library</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button type="button" onclick="savePreset()" title="Save Full Preset to Browser" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-800/80 hover:bg-emerald-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-emerald-700/60 dark:border-slate-700 flex items-center gap-1 transition">
+          <i data-lucide="save" class="w-3.5 h-3.5 text-gold-400"></i>
+          <span class="hidden lg:inline">Save</span>
+        </button>
+        <button type="button" onclick="loadPreset()" title="Load Saved Preset" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-800/80 hover:bg-emerald-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-emerald-700/60 dark:border-slate-700 flex items-center gap-1 transition">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5 text-gold-400"></i>
+          <span class="hidden lg:inline">Load</span>
+        </button>
+        <button type="button" onclick="exportPresetJson()" title="Export Preset JSON" class="hidden sm:flex px-2 py-1.5 rounded-lg text-xs font-semibold bg-emerald-800/80 hover:bg-emerald-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-emerald-700/60 dark:border-slate-700 items-center gap-1 transition">
+          <i data-lucide="download-cloud" class="w-3.5 h-3.5 text-emerald-300"></i>
+        </button>
+        <label title="Import Preset JSON" class="hidden sm:flex px-2 py-1.5 rounded-lg text-xs font-semibold bg-emerald-800/80 hover:bg-emerald-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-emerald-700/60 dark:border-slate-700 items-center gap-1 transition cursor-pointer">
+          <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-emerald-300"></i>
+          <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="importPresetJson(event)">
+        </label>
+        <button type="button" onclick="toggleTheme()" id="themeToggleBtn" title="Toggle Dark/Light Mode" class="p-2 rounded-lg bg-emerald-800/80 hover:bg-emerald-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-gold-400 border border-emerald-700/60 dark:border-slate-700 transition">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- ===================== TAB 1: CUSTOM BUILDER ===================== -->
+    <div id="viewBuilder" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: 10 COLLAPSIBLE BUILDER SECTIONS -->
+      <div class="lg:col-span-7 space-y-4">
+        <!-- Quick Helper Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 shadow-sm">
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+            <input type="checkbox" id="autoSyncToggle" checked onchange="onAutoSyncChange()" class="w-4 h-4 accent-emerald-800 rounded">
+            <span class="flex items-center gap-1.5">
+              <span id="liveDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="autoSyncText">Live Auto-Sync ON (Instant Update)</span>
+            </span>
+          </label>
+          <div class="flex items-center gap-2 text-xs">
+            <button type="button" onclick="toggleAllSections(true)" class="font-semibold text-emerald-800 dark:text-gold-400 hover:underline">Expand All</button>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <button type="button" onclick="toggleAllSections(false)" class="font-semibold text-slate-500 dark:text-slate-400 hover:underline">Collapse All</button>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <button type="button" onclick="openResetModal()" class="font-semibold text-red-600 dark:text-red-400 hover:underline">Reset</button>
+          </div>
+        </div>
+
+        <!-- SECTION 1: Brand Identity, Tagline & Logo Asset -->
+        <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">01</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Brand Identity, Tagline &amp; Logo Asset</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Exact local filename lock (&lt;img src="logo.png"&gt;) + live preview</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180"></i>
+          </button>
+          <div class="accordion-content px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Brand / Website Name</label>
+                <input type="text" id="brandName" value="English Spur Institute" placeholder="e.g., English Spur Institute" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-700 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Website Category</label>
+                <select id="brandCategory" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-700 outline-none">
+                  <option value="Education / Coaching">Education / Coaching</option>
+                  <option value="E-commerce / Jewellery">E-commerce / Jewellery</option>
+                  <option value="Portfolio / Agency">Portfolio / Agency</option>
+                  <option value="SaaS Dashboard">SaaS Dashboard</option>
+                  <option value="Restaurant / Cafe">Restaurant / Cafe</option>
+                  <option value="Clinic / Healthcare">Clinic / Healthcare</option>
+                  <option value="Real Estate">Real Estate</option>
+                  <option value="Fitness">Fitness</option>
+                  <option value="Blog / Media">Blog / Media</option>
+                  <option value="Events">Events</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Brand Tagline</label>
+              <input type="text" id="tagline" value="Learn Fearless English & Digital Skills for the Future" placeholder="Short, memorable tagline" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-700 outline-none">
+            </div>
+
+            <!-- Logo Yes/No Toggle + File Upload -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                  <i data-lucide="image" class="w-4 h-4 text-gold-600 dark:text-gold-400"></i>
+                  Use Custom Local Logo Image?
+                </span>
+                <label class="inline-flex items-center cursor-pointer gap-2">
+                  <input type="checkbox" id="useLogoToggle" checked onchange="toggleLogoBox(); scheduleSync(true);" class="w-4 h-4 accent-emerald-800 rounded">
+                  <span class="text-xs font-semibold text-emerald-900 dark:text-emerald-400" id="useLogoLabel">Yes — Lock Exact &lt;img src="..."&gt;</span>
+                </label>
+              </div>
+
+              <div id="logoConfigBox" class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2 border-t border-slate-200 dark:border-slate-700">
+                <div class="w-16 h-16 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 flex items-center justify-center overflow-hidden shrink-0">
+                  <img id="logoPreview" src="" alt="Logo Preview" class="w-full h-full object-contain hidden">
+                  <i id="logoPlaceholderIcon" data-lucide="upload-cloud" class="w-6 h-6 text-slate-400"></i>
+                </div>
+                <div class="flex-1 w-full space-y-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Choose Logo File (auto-locks exact filename &amp; syncs prompt immediately)</label>
+                    <input type="file" id="logoFileInput" accept="image/*" class="block w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-900 file:text-white hover:file:bg-emerald-800 cursor-pointer">
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Exact Local Filename (editable)</label>
+                      <input type="text" id="logoFilename" value="logo.png" placeholder="e.g., logo.png" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-mono">
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Placement</label>
+                      <select id="logoPlacement" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs">
+                        <option>Header Navbar &amp; Footer</option>
+                        <option>Header Navbar Only</option>
+                        <option>Header, Hero &amp; Footer</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Hero Section & Single-Page Flow -->
+        <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">02</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Hero Section &amp; Single-Page Modules</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Headline, subheadline, CTAs, trust badge &amp; quick section toggles</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div class="accordion-content collapsed px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Top Trust Badge</label>
+                <input type="text" id="heroBadge" value="Trusted by 2,500+ Learners" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Secondary CTA Button</label>
+                <input type="text" id="heroSecondaryCta" value="Explore Courses" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Hero Main Headline (H1)</label>
+              <input type="text" id="heroHeadline" value="Speak English Confidently & Master Modern AI Skills" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Hero Subheadline</label>
+              <textarea id="heroSubheadline" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">Practical live training in English & Bengali designed for students, job seekers, and ambitious professionals.</textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="modStats" checked class="w-4 h-4 accent-emerald-800">
+                Stats Counter Bar
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="modTestimonials" checked class="w-4 h-4 accent-emerald-800">
+                Testimonials Section
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="modLeadForm" checked class="w-4 h-4 accent-emerald-800">
+                Inquiry / Contact Form
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Design Style, 3-Color Palette & Bilingual Typography -->
+        <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">03</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Design Style, 3-Color Palette &amp; Typography</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Primary, Secondary, Accent colors + EN/BN font pairings</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div class="accordion-content collapsed px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Design Style Preset</label>
+                <select id="designStyle" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+                  <option value="Modern EdTech SaaS (Glassmorphism Navbar, Crisp Cards, Soft Shadows)">Modern EdTech SaaS</option>
+                  <option value="Minimalist Luxury (Editorial Typography, Champagne Gold Accents, Generous Whitespace)">Minimalist Luxury</option>
+                  <option value="Bento Grid Modern (Neon Hover Borders, Rounded Bento Cards, Kinetic Feel)">Bento Grid Modern</option>
+                  <option value="Stripe/Linear Corporate (Subtle 1px Borders, High Contrast, Clean Grid)">Corporate Trust (Stripe-style)</option>
+                  <option value="Warm Artisanal (Editorial Serif Headings, Soft Terracotta & Cream)">Warm Artisanal / Editorial</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Bilingual Typography Pairing (EN / BN)</label>
+                <select id="fontPairing" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+                  <option value="'Plus Jakarta Sans' (English) + 'Hind Siliguri' (Bengali)">Plus Jakarta Sans + Hind Siliguri</option>
+                  <option value="'Inter' (English) + 'Noto Sans Bengali' (Bengali)">Inter + Noto Sans Bengali</option>
+                  <option value="'Outfit' (English) + 'Hind Siliguri' (Bengali)">Outfit + Hind Siliguri</option>
+                  <option value="'Playfair Display' (Headings) + 'Plus Jakarta Sans' (Body) + 'Tiro Bangla' (Bengali)">Playfair Display + Tiro Bangla</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Primary Color</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="primaryColorPicker" value="#065f46" oninput="syncColor('primary', this.value)" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent">
+                  <input type="text" id="primaryColorHex" value="#065f46" oninput="syncColorHex('primary', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-mono">
+                </div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Secondary Color</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="secondaryColorPicker" value="#0f172a" oninput="syncColor('secondary', this.value)" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent">
+                  <input type="text" id="secondaryColorHex" value="#0f172a" oninput="syncColorHex('secondary', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-mono">
+                </div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Accent Color</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="accentColorPicker" value="#b8860b" oninput="syncColor('accent', this.value)" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent">
+                  <input type="text" id="accentColorHex" value="#b8860b" oninput="syncColorHex('accent', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-mono">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Header & Footer Configuration -->
+        <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">04</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Header &amp; Footer Configuration</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Nav links, sticky/glassmorphism toggles, CTA, social &amp; newsletter</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div class="accordion-content collapsed px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Navigation Links (comma-separated)</label>
+                <input type="text" id="navLinks" value="Home, Why Us, Courses, Testimonials, FAQ, Contact" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Header CTA Button Text</label>
+                <input type="text" id="headerCta" value="Book Free Demo" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-4">
+              <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="stickyHeader" checked class="w-4 h-4 accent-emerald-800 rounded">
+                Sticky Navbar
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="glassHeader" checked class="w-4 h-4 accent-emerald-800 rounded">
+                Glassmorphism Blur Effect
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="footerNewsletter" checked class="w-4 h-4 accent-emerald-800 rounded">
+                Footer Newsletter Signup
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Footer Bio / About Text</label>
+                <textarea id="footerBio" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">Empowering students and professionals with practical English fluency, AI tools, and career-ready digital skills.</textarea>
+              </div>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Copyright Text</label>
+                  <input type="text" id="footerCopyright" value="© 2026 English Spur Institute. All rights reserved." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Social Links</label>
+                  <input type="text" id="footerSocials" value="Facebook, YouTube, Instagram, LinkedIn" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: "Why Choose Us" Builder -->
+        <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">05</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">"Why Choose Us" Builder <span id="whyCountBadge" class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">0</span></h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Dynamic feature cards with title, description &amp; Font Awesome icon</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div class="accordion-content collapsed px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div id="whyUsList" class="space-y-3 pt-3"></div>
+            <button type="button" onclick="addWhyCard(); scheduleSync(true);" class="w-full py-2.5 rounded-xl border border-dashed border-emerald-700/50 text-emerald-800 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Feature Card
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 6: "Our Courses / Our Services" Manager -->
+        <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">06</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">"Our Courses / Our Services" Manager <span id="courseCountBadge" class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">0</span></h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Add/remove cards with name, price, duration, description &amp; CTA</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div class="accordion-content collapsed px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div id="coursesList" class="space-y-3 pt-3"></div>
+            <button type="button" onclick="addCourseCard(); scheduleSync(true);" class="w-full py-2.5 rounded-xl border border-dashed border-emerald-700/50 text-emerald-800 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Course / Service Card
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 7: FAQ Builder -->
+        <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">07</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">FAQ Builder <span id="faqCountBadge" class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">0</span></h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Dynamic Q&amp;A accordion pairs</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div class="accordion-content collapsed px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div id="faqList" class="space-y-3 pt-3"></div>
+            <button type="button" onclick="addFaqItem(); scheduleSync(true);" class="w-full py-2.5 rounded-xl border border-dashed border-emerald-700/50 text-emerald-800 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add FAQ Pair
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 8: Get in Touch / Contact Info -->
+        <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">08</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Get in Touch / Contact Info</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Address, Phone, WhatsApp, Email, Hours &amp; Google Maps</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div class="accordion-content collapsed px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Phone Number</label>
+                <input type="text" id="contactPhone" value="+91 9875340842" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">WhatsApp Number</label>
+                <input type="text" id="contactWhatsApp" value="919875340842" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Email Address</label>
+                <input type="email" id="contactEmail" value="englishspur2020@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Working Hours</label>
+                <input type="text" id="contactHours" value="Mon–Sat: 9:00 AM – 8:00 PM" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Full Address / Location</label>
+              <input type="text" id="contactAddress" value="Kanaipur, Bantul, Bagnan, Howrah - 711312, West Bengal" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Google Maps URL</label>
+                <input type="text" id="contactMaps" value="https://maps.google.com/?q=Bagnan+Howrah" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-900 dark:text-emerald-400 cursor-pointer sm:mt-5">
+                <input type="checkbox" id="floatingWhatsApp" checked class="w-4 h-4 accent-emerald-800 rounded">
+                Include Floating WhatsApp Chat Button
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 9: Multiple Images & Visual Assets Manager (FIXED + BATCH UPLOAD) -->
+        <section class="builder-section bg-white dark:bg-slate-900 border-2 border-gold-500/40 dark:border-gold-500/30 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-gold-500/20 text-gold-700 dark:text-gold-400 flex items-center justify-center font-bold text-xs">09</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Local Images &amp; Visual Assets Manager <span id="imgCountBadge" class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-700 dark:text-gold-300">0</span></h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Batch drag-drop / upload → exact &lt;img src="..."&gt; auto-syncs to prompt</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180"></i>
+          </button>
+          <div class="accordion-content px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <!-- Batch Drag & Drop Zone -->
+            <div id="batchDropZone" class="mt-3 p-4 rounded-xl border-2 border-dashed border-gold-500/60 bg-gold-500/5 dark:bg-gold-500/10 text-center space-y-2 transition">
+              <i data-lucide="images" class="w-7 h-7 text-gold-600 dark:text-gold-400 mx-auto"></i>
+              <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Drag &amp; Drop 1 or multiple images here, or click to select</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Every uploaded image immediately locks its exact filename, shows a live thumbnail, and updates the prompt on the right!</p>
+              <label class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-gold-400"></i>
+                Select Multiple Images
+                <input type="file" id="batchImageInput" accept="image/*" multiple class="hidden" onchange="handleBatchImages(event)">
+              </label>
+            </div>
+
+            <div id="imagesList" class="space-y-3"></div>
+            <button type="button" onclick="addImageSlot(); scheduleSync(true);" class="w-full py-2.5 rounded-xl border border-dashed border-gold-600/60 text-gold-700 dark:text-gold-400 hover:bg-gold-500/10 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="image-plus" class="w-4 h-4"></i> Add Manual Image Slot
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 10: Technical & AI Rules -->
+        <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">10</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Technical, Spacing &amp; AI Execution Rules</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Direct HTML output, Font Awesome 6 Free, readability line-height lock</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div class="accordion-content collapsed px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="ruleDirectCode" checked class="w-4 h-4 accent-emerald-800">
+                Direct Code Only (start immediately with &lt;!DOCTYPE html&gt;)
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="ruleSingleFile" checked class="w-4 h-4 accent-emerald-800">
+                Single-file HTML/CSS/Vanilla JS
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="ruleFontAwesome" checked class="w-4 h-4 accent-emerald-800">
+                Font Awesome 6 Free CDN (safe brand &amp; UI icons)
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="ruleReadability" checked class="w-4 h-4 accent-emerald-800">
+                Spacing Lock (line-height 1.7, 28px card padding)
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="ruleResponsive" checked class="w-4 h-4 accent-emerald-800">
+                100% Mobile Responsive (zero horizontal scroll)
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">
+                <input type="checkbox" id="ruleScrollAnim" checked class="w-4 h-4 accent-emerald-800">
+                Smooth Scroll &amp; Hover Animations
+              </label>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Extra Custom Instructions (Optional)</label>
+              <textarea id="extraNotes" rows="2" placeholder="Any extra animation, section, or language rules..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: STICKY LIVE PROMPT OUTPUT PANEL -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+        <div id="outputCard" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-lg overflow-hidden transition-shadow">
+          <!-- Output Header -->
+          <div class="px-5 py-4 bg-gradient-to-r from-emerald-950 to-emerald-900 dark:from-slate-900 dark:to-emerald-950/80 text-white border-b border-emerald-800/60">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="terminal" class="w-5 h-5 text-gold-400"></i>
+                <h2 class="font-bold text-sm sm:text-base">Live Prompt Output</h2>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span id="deltaBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">+0</span>
+                <span id="completenessBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/30">0% Ready</span>
+              </div>
+            </div>
+            <!-- Completeness Bar -->
+            <div class="w-full h-2 bg-emerald-950/80 rounded-full overflow-hidden">
+              <div id="completenessBar" class="h-full bg-gradient-to-r from-gold-400 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-100/85 mt-2">
+              <span class="flex items-center gap-2.5">
+                <span id="wordCount" class="font-semibold text-white">0 words</span>
+                <span>•</span>
+                <span id="charCount" class="font-semibold text-white">0 chars</span>
+                <span>•</span>
+                <span id="imgSummaryCount" class="text-gold-300 font-semibold">0 images</span>
+              </span>
+              <span id="lastSyncedTime" class="text-[10px] text-emerald-200/80">Ready</span>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-3">
+            <!-- Manual Re-Generate Button (always works even if Live Sync is OFF) -->
+            <button type="button" onclick="generatePrompt(true, true)" class="btn-gold w-full py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition transform active:scale-[0.98]">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+              <span>Generate Final AI Prompt</span>
+            </button>
+
+            <!-- Output Textarea -->
+            <textarea id="promptOutput" readonly placeholder="Your compiled prompt will appear here..." class="prompt-code w-full h-[380px] sm:h-[440px] p-4 rounded-xl border border-slate-800 bg-slate-950 text-emerald-100 text-xs leading-relaxed resize-y focus:outline-none focus:ring-2 focus:ring-gold-500/60"></textarea>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="copyPrompt()" class="py-2.5 px-3 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+              </button>
+              <button type="button" onclick="downloadPrompt('txt')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center justify-center gap-1.5 border border-slate-300 dark:border-slate-700 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> .TXT
+              </button>
+              <button type="button" onclick="downloadPrompt('md')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center justify-center gap-1.5 border border-slate-300 dark:border-slate-700 transition">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> .MD
+              </button>
+            </div>
+            <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+              Tip: Save your generated <code class="font-mono text-emerald-700 dark:text-gold-400">index.html</code> inside the <strong>exact same folder</strong> as your logo &amp; uploaded images.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===================== TAB 2: 1,200+ PROMPT LIBRARY ===================== -->
+    <div id="viewLibrary" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="library" class="w-5 h-5 text-gold-600 dark:text-gold-400"></i>
+              SWS 1,200+ Website Prompt Library
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Searchable templates from <span class="font-mono font-semibold text-emerald-800 dark:text-gold-400">#SWS-0001</span> to <span class="font-mono font-semibold text-emerald-800 dark:text-gold-400">#SWS-1200</span>. Click <strong>Load in Builder</strong> to customize &amp; auto-sync.</p>
+          </div>
+          <div class="relative w-full md:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="librarySearch" oninput="filterLibrary()" placeholder="Search ID, category, or style..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-emerald-700">
+          </div>
+        </div>
+        <div id="categoryChips" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+        <span id="libraryCount">Showing templates...</span>
+        <button id="loadMoreBtn" type="button" onclick="loadMoreTemplates()" class="hidden px-3 py-1.5 rounded-lg bg-emerald-900 text-white font-semibold hover:bg-emerald-800 transition">Load More</button>
+      </div>
+      <div id="libraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="flex justify-center pt-2">
+        <button id="loadMoreBottomBtn" type="button" onclick="loadMoreTemplates()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-bold shadow-md transition">
+          Load More Templates
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RESET CONFIRM MODAL (no browser confirm()) -->
+  <div id="resetModal" class="fixed inset-0 z-[110] bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center gap-2.5 text-red-600 dark:text-red-400">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        <h3 class="font-bold text-base">Reset Builder to Default?</h3>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        This will restore the default sample data for English Spur Institute and clear your current unsaved edits.
+      </p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] px-4 py-3 rounded-xl bg-emerald-950 text-white border border-gold-500/40 shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 opacity-0 translate-y-3 pointer-events-none transition-all duration-200">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400"></i>
+    <span id="toastText">Done!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. UTILITIES: ESCAPING, TOAST, THEME, TABS & ACCORDIONS
+    // =========================================================================
+    function escapeAttr(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(window.__swsToast);
+      window.__swsToast = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      try { localStorage.setItem('sws_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+    }
+
+    try {
+      if (localStorage.getItem('sws_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+
+    function switchTab(tab) {
+      const bView = document.getElementById('viewBuilder');
+      const lView = document.getElementById('viewLibrary');
+      const bBtn = document.getElementById('tabBuilderBtn');
+      const lBtn = document.getElementById('tabLibraryBtn');
+
+      if (tab === 'builder') {
+        bView.classList.remove('hidden');
+        lView.classList.add('hidden');
+        bBtn.className = 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gold-500 text-emerald-950 shadow-sm whitespace-nowrap';
+        lBtn.className = 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all text-emerald-100 hover:text-white whitespace-nowrap';
+      } else {
+        bView.classList.add('hidden');
+        lView.classList.add('hidden');
+        lView.classList.remove('hidden');
+        lBtn.className = 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gold-500 text-emerald-950 shadow-sm whitespace-nowrap';
+        bBtn.className = 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all text-emerald-100 hover:text-white whitespace-nowrap';
+        if (!libraryInitialized) initLibrary();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleSection(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('[data-lucide="chevron-down"]');
+      const isCollapsed = content.classList.contains('collapsed');
+      if (isCollapsed) {
+        content.classList.remove('collapsed');
+        if (icon) icon.classList.add('rotate-180');
+      } else {
+        content.classList.add('collapsed');
+        if (icon) icon.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleAllSections(expand) {
+      document.querySelectorAll('.builder-section').forEach(sec => {
+        const content = sec.querySelector('.accordion-content');
+        const icon = sec.querySelector('[data-lucide="chevron-down"]');
+        if (expand) {
+          content.classList.remove('collapsed');
+          if (icon) icon.classList.add('rotate-180');
+        } else {
+          content.classList.add('collapsed');
+          if (icon) icon.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('resetModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('resetModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      document.getElementById('whyUsList').innerHTML = '';
+      document.getElementById('coursesList').innerHTML = '';
+      document.getElementById('faqList').innerHTML = '';
+      document.getElementById('imagesList').innerHTML = '';
+      document.getElementById('logoPreview').src = '';
+      document.getElementById('logoPreview').classList.add('hidden');
+      document.getElementById('logoPlaceholderIcon').classList.remove('hidden');
+      document.getElementById('logoFilename').value = 'logo.png';
+      document.getElementById('brandName').value = 'English Spur Institute';
+      document.getElementById('brandCategory').value = 'Education / Coaching';
+      document.getElementById('tagline').value = 'Learn Fearless English & Digital Skills for the Future';
+      document.getElementById('extraNotes').value = '';
+      seedDefaults();
+      closeResetModal();
+      generatePrompt(true, true);
+      showToast('Builder reset to defaults!');
+    }
+
+    // Color sync helpers
+    function syncColor(type, val) {
+      document.getElementById(type + 'ColorHex').value = val;
+      scheduleSync(true);
+    }
+    function syncColorHex(type, val) {
+      if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+        document.getElementById(type + 'ColorPicker').value = val;
+      }
+      scheduleSync(false);
+    }
+
+    // Logo Toggle & File Handler
+    function toggleLogoBox() {
+      const checked = document.getElementById('useLogoToggle').checked;
+      document.getElementById('logoConfigBox').style.display = checked ? 'flex' : 'none';
+      document.getElementById('useLogoLabel').textContent = checked
+        ? 'Yes — Lock Exact <img src="...">'
+        : 'No — Use Text Wordmark';
+    }
+
+    document.getElementById('logoFileInput').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('logoFilename').value = file.name;
+      document.getElementById('useLogoToggle').checked = true;
+      toggleLogoBox();
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = document.getElementById('logoPreview');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('logoPlaceholderIcon').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+      generatePrompt(false, true);
+      showToast('Logo locked & synced: ' + file.name);
+    });
+
+    // =========================================================================
+    // 2. LIVE AUTO-SYNC ENGINE (INSTANT ON UPLOAD/ADD/REMOVE, DEBOUNCED ON TYPE)
+    // =========================================================================
+    let syncTimer = null;
+    let lastCharCount = 0;
+
+    function isAutoSyncEnabled() {
+      return document.getElementById('autoSyncToggle').checked;
+    }
+
+    function onAutoSyncChange() {
+      const on = isAutoSyncEnabled();
+      const dot = document.getElementById('liveDot');
+      const txt = document.getElementById('autoSyncText');
+      if (on) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        txt.textContent = 'Live Auto-Sync ON (Instant Update)';
+        generatePrompt(false, true);
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        txt.textContent = 'Manual Mode (Click Generate Button)';
+      }
+    }
+
+    function scheduleSync(immediate = false) {
+      if (!isAutoSyncEnabled()) return;
+      clearTimeout(syncTimer);
+      if (immediate) {
+        generatePrompt(false, true);
+      } else {
+        syncTimer = setTimeout(() => generatePrompt(false, true), 180);
+      }
+    }
+
+    // Event delegation on the entire builder column for zero-miss live syncing
+    const builderLeft = document.querySelector('#viewBuilder > div:first-child');
+    builderLeft.addEventListener('input', (e) => {
+      if (e.target.id === 'autoSyncToggle' || e.target.type === 'file') return;
+      scheduleSync(false);
+    });
+    builderLeft.addEventListener('change', (e) => {
+      if (e.target.id === 'autoSyncToggle' || e.target.type === 'file') return;
+      scheduleSync(true);
+    });
+
+    // =========================================================================
+    // 3. DYNAMIC MANAGERS (WHY US, COURSES, FAQ, IMAGES + BATCH DRAG-DROP)
+    // =========================================================================
+    let uid = 0;
+
+    function updateSectionBadges() {
+      const whyCount = document.querySelectorAll('#whyUsList .why-card').length;
+      const courseCount = document.querySelectorAll('#coursesList .course-card').length;
+      const faqCount = document.querySelectorAll('#faqList .faq-card').length;
+      const imgCount = document.querySelectorAll('#imagesList .img-slot-card').length;
+      document.getElementById('whyCountBadge').textContent = whyCount;
+      document.getElementById('courseCountBadge').textContent = courseCount;
+      document.getElementById('faqCountBadge').textContent = faqCount;
+      document.getElementById('imgCountBadge').textContent = imgCount;
+      document.getElementById('imgSummaryCount').textContent = `${imgCount} ${imgCount === 1 ? 'image' : 'images'}`;
+    }
+
+    function removeCard(id) {
+      const node = document.getElementById(id);
+      if (node) node.remove();
+      updateSectionBadges();
+      scheduleSync(true);
+    }
+
+    function addWhyCard(title = '', desc = '', icon = 'fa-solid fa-award') {
+      uid++;
+      const id = 'why_' + uid;
+      const el = document.createElement('div');
+      el.className = 'why-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 space-y-2';
+      el.id = id;
+      el.innerHTML = `
+        <div class="flex items-center gap-2">
+          <input type="text" class="why-title flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-semibold" value="${escapeAttr(title)}" placeholder="Feature Title (e.g., Live Interactive Classes)">
+          <input type="text" class="why-icon w-36 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-mono" value="${escapeAttr(icon)}" placeholder="fa-solid fa-award">
+          <button type="button" onclick="removeCard('${id}')" class="p-1.5 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-200 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <input type="text" class="why-desc w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" value="${escapeAttr(desc)}" placeholder="Short benefit description...">
+      `;
+      document.getElementById('whyUsList').appendChild(el);
+      updateSectionBadges();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function addCourseCard(name = '', price = '', duration = '', desc = '', cta = 'Enroll Now') {
+      uid++;
+      const id = 'course_' + uid;
+      const el = document.createElement('div');
+      el.className = 'course-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 space-y-2';
+      el.id = id;
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <input type="text" class="course-name flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-bold" value="${escapeAttr(name)}" placeholder="Course / Service Name">
+          <button type="button" onclick="removeCard('${id}')" class="p-1.5 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-200 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input type="text" class="course-price px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" value="${escapeAttr(price)}" placeholder="Price (₹1,500)">
+          <input type="text" class="course-duration px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" value="${escapeAttr(duration)}" placeholder="Duration">
+          <input type="text" class="course-cta px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" value="${escapeAttr(cta)}" placeholder="CTA Button">
+        </div>
+        <input type="text" class="course-desc w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" value="${escapeAttr(desc)}" placeholder="Brief description of what is included...">
+      `;
+      document.getElementById('coursesList').appendChild(el);
+      updateSectionBadges();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function addFaqItem(q = '', a = '') {
+      uid++;
+      const id = 'faq_' + uid;
+      const el = document.createElement('div');
+      el.className = 'faq-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 space-y-2';
+      el.id = id;
+      el.innerHTML = `
+        <div class="flex items-center gap-2">
+          <input type="text" class="faq-q flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-semibold" value="${escapeAttr(q)}" placeholder="Question">
+          <button type="button" onclick="removeCard('${id}')" class="p-1.5 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-200 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <input type="text" class="faq-a w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" value="${escapeAttr(a)}" placeholder="Answer">
+      `;
+      document.getElementById('faqList').appendChild(el);
+      updateSectionBadges();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function addImageSlot(filename = '', placement = 'Gallery / Section Image', dataUrl = '') {
+      uid++;
+      const id = 'imgSlot_' + uid;
+      const el = document.createElement('div');
+      el.className = 'img-slot-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50';
+      el.id = id;
+      el.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-14 h-14 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 flex items-center justify-center overflow-hidden shrink-0">
+            <img id="${id}_prev" src="${dataUrl ? escapeAttr(dataUrl) : ''}" alt="Preview" class="w-full h-full object-cover ${dataUrl ? '' : 'hidden'}">
+            <i id="${id}_icon" data-lucide="image" class="w-5 h-5 text-slate-400 ${dataUrl ? 'hidden' : ''}"></i>
+          </div>
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <input type="file" accept="image/*" onchange="handleSlotFile(event, '${id}')" class="block text-[11px] text-slate-600 dark:text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-gold-500 file:text-emerald-950 hover:file:bg-gold-400 cursor-pointer max-w-full">
+              <span id="${id}_status" class="text-[10px] font-bold px-1.5 py-0.5 rounded ${filename ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}">${filename ? 'Synced' : 'Empty'}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="${id}_name" class="slot-filename px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-mono" value="${escapeAttr(filename)}" placeholder="Exact file (e.g. hero.jpg)">
+              <input type="text" class="slot-placement px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" value="${escapeAttr(placement)}" placeholder="Where to place it (e.g. Hero Banner)">
+            </div>
+          </div>
+          <button type="button" onclick="removeCard('${id}')" class="p-1.5 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-200 transition shrink-0">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `;
+      document.getElementById('imagesList').appendChild(el);
+      updateSectionBadges();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleSlotFile(e, id) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById(id + '_name').value = file.name;
+      const status = document.getElementById(id + '_status');
+      status.textContent = 'Synced';
+      status.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300';
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = document.getElementById(id + '_prev');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+        document.getElementById(id + '_icon').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+
+      // Force immediate prompt update even when uploading images!
+      generatePrompt(false, true);
+      showToast('Image added to prompt: ' + file.name);
+    }
+
+    function guessPlacementFromFilename(name) {
+      const lower = name.toLowerCase();
+      if (lower.includes('hero') || lower.includes('banner')) return 'Hero Section Main Banner';
+      if (lower.includes('logo')) return 'Brand Logo';
+      if (lower.includes('mentor') || lower.includes('founder') || lower.includes('about') || lower.includes('sovan')) return 'About / Mentor Photo';
+      if (lower.includes('course') || lower.includes('class')) return 'Courses / Services Showcase';
+      if (lower.includes('review') || lower.includes('student') || lower.includes('testimonial')) return 'Testimonials Section';
+      if (lower.includes('poster') || lower.includes('offer')) return 'Featured Offer / Promo Card';
+      return 'Gallery / Visual Section';
+    }
+
+    function processBatchFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+      let loadedCount = 0;
+
+      files.forEach(file => {
+        const existingNames = Array.from(document.querySelectorAll('#imagesList .slot-filename')).map(i => i.value.trim());
+        if (existingNames.includes(file.name)) {
+          loadedCount++;
+          return;
+        }
+        const placement = guessPlacementFromFilename(file.name);
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          addImageSlot(file.name, placement, ev.target.result);
+          generatePrompt(false, true);
+        };
+        reader.readAsDataURL(file);
+        loadedCount++;
+      });
+
+      showToast(`Added ${loadedCount} image(s) & synced prompt!`);
+    }
+
+    function handleBatchImages(e) {
+      processBatchFiles(e.target.files);
+      e.target.value = '';
+    }
+
+    // Wire Drag & Drop for batch zone
+    const dropZone = document.getElementById('batchDropZone');
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.add('drop-active');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.remove('drop-active');
+      });
+    });
+    dropZone.addEventListener('drop', (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        processBatchFiles(e.dataTransfer.files);
+      }
+    });
+
+    // Seed initial defaults
+    function seedDefaults() {
+      addWhyCard('Practical Spoken Drills', 'Daily guided speaking practice to eliminate hesitation quickly.', 'fa-solid fa-microphone-lines');
+      addWhyCard('Bilingual Explanations', 'Easy-to-understand lessons in both English and Bengali.', 'fa-solid fa-language');
+      addWhyCard('Certified Mentors', 'Learn from experienced instructors with real-world feedback.', 'fa-solid fa-award');
+
+      addCourseCard('Spoken English Mastery', '₹1,500', '3 Months', 'Fluency, pronunciation, grammar in context & interview prep.', 'Enroll Now');
+      addCourseCard('Computer & AI Productivity', '₹1,200', '2 Months', 'MS Office, Canva, ChatGPT/Gemini workflows & smart docs.', 'Join Batch');
+
+      addFaqItem('Are classes suitable for complete beginners?', 'Yes! We start from basic sentence building and move step-by-step to fluent conversation.');
+      addFaqItem('Will I get a certificate after completion?', 'Yes, every student receives a verified digital certificate upon completing the course.');
+
+      addImageSlot('hero-banner.jpg', 'Hero Section Main Banner');
+      addImageSlot('mentor.png', 'About / Lead Mentor Photo');
+    }
+
+    // =========================================================================
+    // 4. PROMPT COMPILER (ALWAYS READS LIVE DOM + SHOWS WORD/CHAR DELTA)
+    // =========================================================================
+    function generatePrompt(notify = false, showFlash = false) {
+      const brand = document.getElementById('brandName').value.trim() || 'My Brand';
+      const category = document.getElementById('brandCategory').value;
+      const tagline = document.getElementById('tagline').value.trim();
+      const useLogo = document.getElementById('useLogoToggle').checked;
+      const logoName = document.getElementById('logoFilename').value.trim() || 'logo.png';
+      const logoPlacement = document.getElementById('logoPlacement').value;
+
+      const heroBadge = document.getElementById('heroBadge').value.trim();
+      const heroHeadline = document.getElementById('heroHeadline').value.trim();
+      const heroSubheadline = document.getElementById('heroSubheadline').value.trim();
+      const heroSecondaryCta = document.getElementById('heroSecondaryCta').value.trim();
+      const modStats = document.getElementById('modStats').checked;
+      const modTestimonials = document.getElementById('modTestimonials').checked;
+      const modLeadForm = document.getElementById('modLeadForm').checked;
+
+      const style = document.getElementById('designStyle').value;
+      const fonts = document.getElementById('fontPairing').value;
+      const primary = document.getElementById('primaryColorHex').value.trim();
+      const secondary = document.getElementById('secondaryColorHex').value.trim();
+      const accent = document.getElementById('accentColorHex').value.trim();
+
+      const navLinks = document.getElementById('navLinks').value.trim();
+      const headerCta = document.getElementById('headerCta').value.trim();
+      const sticky = document.getElementById('stickyHeader').checked ? 'Sticky' : 'Static';
+      const glass = document.getElementById('glassHeader').checked ? 'with Glassmorphism blur' : 'with solid background';
+      const newsletter = document.getElementById('footerNewsletter').checked ? 'Yes (include sleek email signup form)' : 'No';
+      const footerBio = document.getElementById('footerBio').value.trim();
+      const copyright = document.getElementById('footerCopyright').value.trim();
+      const socials = document.getElementById('footerSocials').value.trim();
+
+      const whyItems = [];
+      document.querySelectorAll('#whyUsList .why-card').forEach((card, i) => {
+        const t = card.querySelector('.why-title').value.trim();
+        const d = card.querySelector('.why-desc').value.trim();
+        const ic = card.querySelector('.why-icon').value.trim() || 'fa-solid fa-check-circle';
+        if (t) whyItems.push(`  ${i + 1}. ${t} (Icon class: "${ic}") — ${d}`);
+      });
+
+      const courseItems = [];
+      document.querySelectorAll('#coursesList .course-card').forEach((card, i) => {
+        const n = card.querySelector('.course-name').value.trim();
+        const p = card.querySelector('.course-price').value.trim();
+        const du = card.querySelector('.course-duration').value.trim();
+        const de = card.querySelector('.course-desc').value.trim();
+        const cta = card.querySelector('.course-cta').value.trim() || 'Enroll Now';
+        if (n) courseItems.push(`  ${i + 1}. ${n} | Price: ${p || 'Contact'} | Duration: ${du || 'Flexible'} | CTA: "${cta}"\n     Details: ${de}`);
+      });
+
+      const faqItems = [];
+      document.querySelectorAll('#faqList .faq-card').forEach((card, i) => {
+        const q = card.querySelector('.faq-q').value.trim();
+        const a = card.querySelector('.faq-a').value.trim();
+        if (q) faqItems.push(`  Q${i + 1}: ${q}\n  A${i + 1}: ${a}`);
+      });
+
+      const phone = document.getElementById('contactPhone').value.trim();
+      const wa = document.getElementById('contactWhatsApp').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const hours = document.getElementById('contactHours').value.trim();
+      const address = document.getElementById('contactAddress').value.trim();
+      const maps = document.getElementById('contactMaps').value.trim();
+      const floatWa = document.getElementById('floatingWhatsApp').checked;
+
+      const imgItems = [];
+      document.querySelectorAll('#imagesList .img-slot-card').forEach((slot, i) => {
+        const f = slot.querySelector('.slot-filename').value.trim();
+        const p = slot.querySelector('.slot-placement').value.trim() || `Section ${i + 1}`;
+        const statusEl = slot.querySelector('[id$="_status"]');
+        if (statusEl) {
+          statusEl.textContent = f ? 'Synced' : 'Empty';
+        }
+        if (f) imgItems.push(`  ${i + 1}. Placement: ${p}\n     EXACT HTML TAG REQUIRED: <img src="${f}" alt="${brand} - ${p}" class="w-full h-auto object-cover rounded-xl">`);
+      });
+
+      const rDirect = document.getElementById('ruleDirectCode').checked;
+      const rSingle = document.getElementById('ruleSingleFile').checked;
+      const rFA = document.getElementById('ruleFontAwesome').checked;
+      const rRead = document.getElementById('ruleReadability').checked;
+      const rResp = document.getElementById('ruleResponsive').checked;
+      const rAnim = document.getElementById('ruleScrollAnim').checked;
+      const extraNotes = document.getElementById('extraNotes').value.trim();
+
+      const logoBlock = useLogo
+        ? `- STRICT LOGO REQUIREMENT (CRITICAL): Do NOT replace the brand logo with an SVG shape or icon. You MUST render the exact local logo file directly in [${logoPlacement}] using:\n  <img src="${logoName}" alt="${brand} Logo" style="height:44px; width:auto; border-radius:8px; object-fit:contain;">`
+        : `- LOGO: Use a clean typographic wordmark for "${brand}".`;
+
+      const directHeader = rDirect
+        ? `OUTPUT DIRECTIVE: Respond ONLY with the complete, runnable HTML code starting immediately with <!DOCTYPE html> and ending with </html>. Do NOT include any intro text, explanation, or trailing notes.\n\n`
+        : '';
+
+      const compiled = `${directHeader}Act as a Senior Frontend Developer & UI/UX Designer. Build a complete, production-ready, high-converting single-page ${category} website for "${brand}".
+
+====================================================================
+1. BRAND IDENTITY & STRICT LOGO RULE
+====================================================================
+- Brand / Website Name: ${brand}
+- Tagline: ${tagline}
+${logoBlock}
+
+====================================================================
+2. HERO SECTION & SINGLE-PAGE MODULES
+====================================================================
+- Top Trust Badge: ${heroBadge || 'Trusted Brand'}
+- Hero Headline (H1): ${heroHeadline || brand}
+- Hero Subheadline: ${heroSubheadline || tagline}
+- Primary CTA Button: "${headerCta}"
+- Secondary CTA Button: "${heroSecondaryCta}"
+- Extra Sections to Include:
+  * Stats Counter Bar: ${modStats ? 'YES (include 4 animated KPI counters)' : 'NO'}
+  * Testimonials Section: ${modTestimonials ? 'YES (include 3 authentic review cards)' : 'NO'}
+  * Inquiry / Contact Form: ${modLeadForm ? 'YES (working JS validation + toast confirmation)' : 'NO'}
+
+====================================================================
+3. DESIGN STYLE, COLOR PALETTE & BILINGUAL TYPOGRAPHY
+====================================================================
+- Design Style: ${style}
+- Primary Color: ${primary}
+- Secondary Color: ${secondary}
+- Accent Color: ${accent}
+- Google Fonts: ${fonts}
+
+====================================================================
+4. HEADER & FOOTER ARCHITECTURE
+====================================================================
+- Navbar Style: ${sticky} navbar ${glass}
+- Navigation Links: ${navLinks}
+- Primary Header CTA Button: "${headerCta}"
+- Footer Bio: ${footerBio}
+- Social Links: ${socials}
+- Footer Newsletter Signup: ${newsletter}
+- Copyright: ${copyright}
+
+====================================================================
+5. "WHY CHOOSE US" FEATURE SECTION
+====================================================================
+${whyItems.length ? whyItems.join('\n') : '  - Include 3 to 4 crisp benefit cards with icons.'}
+
+====================================================================
+6. OUR COURSES / SERVICES CARDS
+====================================================================
+${courseItems.length ? courseItems.join('\n') : '  - Include structured service/course cards with pricing and CTA buttons.'}
+
+====================================================================
+7. FREQUENTLY ASKED QUESTIONS (INTERACTIVE ACCORDION)
+====================================================================
+${faqItems.length ? faqItems.join('\n') : '  - Include 4 relevant FAQs with smooth JS accordion expand/collapse.'}
+
+====================================================================
+8. GET IN TOUCH / CONTACT INFO
+====================================================================
+- Phone: ${phone}
+- WhatsApp: ${wa}${floatWa ? ' (Include a floating WhatsApp chat button linking to https://wa.me/' + wa.replace(/[^0-9]/g, '') + ')' : ''}
+- Email: ${email}
+- Working Hours: ${hours}
+- Address: ${address}
+- Google Maps Link: ${maps}
+
+====================================================================
+9. LOCAL IMAGE ASSETS (${imgItems.length} EXACT FILENAMES — CRITICAL)
+====================================================================
+All local image files live in the EXACT same folder as index.html. You MUST render every single image listed below using its EXACT filename (never invent URLs, never skip any image, never use placeholder services):
+${imgItems.length ? imgItems.join('\n') : '  - No local images specified.'}
+
+====================================================================
+10. TECHNICAL, READABILITY & EXECUTION RULES
+====================================================================
+${rSingle ? '- Deliver everything in ONE self-contained file (index.html with embedded CSS/Tailwind CDN & Vanilla JS).' : '- Modular clean HTML/CSS/JS output.'}
+${rFA ? '- Use Font Awesome 6 Free CDN (<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">) for ALL UI and social media/brand icons (never use SVG placeholders for the brand logo).' : ''}
+${rRead ? '- READABILITY & SPACING LOCK: Enforce body { line-height: 1.7; }, headings h1-h3 { line-height: 1.25; }, generous section padding, and 28px padding inside feature/course cards so text never looks cramped.' : ''}
+${rResp ? '- Ensure 100% mobile responsiveness across phones, tablets, and desktops with zero horizontal scrolling.' : ''}
+${rAnim ? '- Include smooth scroll behavior, subtle hover elevation on cards, and IntersectionObserver reveal animations.' : ''}
+- Never use browser alert, confirm, or prompt dialogs; use clean toast notifications or custom modals.
+${extraNotes ? '- Extra Instructions: ' + extraNotes : ''}`;
+
+      document.getElementById('promptOutput').value = compiled;
+      updateSectionBadges();
+      updateStats(compiled, { brand, tagline, whyItems, courseItems, faqItems, imgItems, phone, email }, showFlash);
+      if (notify) showToast('Final AI Prompt generated!');
+    }
+
+    function updateStats(text, data, showFlash) {
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const chars = text.length;
+      const delta = chars - lastCharCount;
+      const hadPrevious = lastCharCount > 0;
+      lastCharCount = chars;
+
+      document.getElementById('wordCount').textContent = words.toLocaleString() + ' words';
+      document.getElementById('charCount').textContent = chars.toLocaleString() + ' chars';
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('lastSyncedTime').textContent = 'Synced ' + timeStr;
+
+      if (showFlash && hadPrevious && delta !== 0) {
+        const badge = document.getElementById('deltaBadge');
+        badge.textContent = (delta > 0 ? '+' : '') + delta + ' chars';
+        badge.classList.remove('hidden');
+        badge.className = delta > 0
+          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40'
+          : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40';
+
+        const card = document.getElementById('outputCard');
+        card.classList.remove('sync-flash');
+        void card.offsetWidth; // trigger reflow
+        card.classList.add('sync-flash');
+      }
+
+      let score = 0;
+      if (data.brand) score += 15;
+      if (data.tagline) score += 10;
+      if (document.getElementById('logoFilename').value.trim()) score += 15;
+      if (data.whyItems.length) score += 15;
+      if (data.courseItems.length) score += 15;
+      if (data.faqItems.length) score += 10;
+      if (data.imgItems.length) score += 10;
+      if (data.phone || data.email) score += 10;
+
+      document.getElementById('completenessBar').style.width = score + '%';
+      document.getElementById('completenessBadge').textContent = score + '% Ready';
+    }
+
+    // Copy & Download
+    function copyPrompt() {
+      const out = document.getElementById('promptOutput');
+      if (!out.value) {
+        showToast('Generate a prompt first!');
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(out.value).then(() => {
+          showToast('Prompt copied to clipboard!');
+        }).catch(() => fallbackCopy(out));
+      } else {
+        fallbackCopy(out);
+      }
+    }
+
+    function fallbackCopy(out) {
+      out.select();
+      out.setSelectionRange(0, 999999);
+      try {
+        document.execCommand('copy');
+        showToast('Prompt copied to clipboard!');
+      } catch (e) {
+        showToast('Press Ctrl+C to copy.');
+      }
+    }
+
+    function downloadPrompt(ext) {
+      const text = document.getElementById('promptOutput').value;
+      if (!text) {
+        showToast('Generate a prompt first!');
+        return;
+      }
+      const brand = (document.getElementById('brandName').value.trim() || 'SWS-Prompt').replace(/[^a-zA-Z0-9]+/g, '-');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${brand}-AI-Prompt.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${a.download}`);
+    }
+
+    // =========================================================================
+    // 5. FULL STATE SAVE / LOAD / EXPORT / IMPORT (INCLUDING ALL LISTS & IMAGES)
+    // =========================================================================
+    function collectState() {
+      return {
+        brandName: document.getElementById('brandName').value,
+        brandCategory: document.getElementById('brandCategory').value,
+        tagline: document.getElementById('tagline').value,
+        useLogoToggle: document.getElementById('useLogoToggle').checked,
+        logoFilename: document.getElementById('logoFilename').value,
+        logoPlacement: document.getElementById('logoPlacement').value,
+        heroBadge: document.getElementById('heroBadge').value,
+        heroHeadline: document.getElementById('heroHeadline').value,
+        heroSubheadline: document.getElementById('heroSubheadline').value,
+        heroSecondaryCta: document.getElementById('heroSecondaryCta').value,
+        modStats: document.getElementById('modStats').checked,
+        modTestimonials: document.getElementById('modTestimonials').checked,
+        modLeadForm: document.getElementById('modLeadForm').checked,
+        designStyle: document.getElementById('designStyle').value,
+        fontPairing: document.getElementById('fontPairing').value,
+        primaryColor: document.getElementById('primaryColorHex').value,
+        secondaryColor: document.getElementById('secondaryColorHex').value,
+        accentColor: document.getElementById('accentColorHex').value,
+        navLinks: document.getElementById('navLinks').value,
+        headerCta: document.getElementById('headerCta').value,
+        stickyHeader: document.getElementById('stickyHeader').checked,
+        glassHeader: document.getElementById('glassHeader').checked,
+        footerNewsletter: document.getElementById('footerNewsletter').checked,
+        footerBio: document.getElementById('footerBio').value,
+        footerCopyright: document.getElementById('footerCopyright').value,
+        footerSocials: document.getElementById('footerSocials').value,
+        contactPhone: document.getElementById('contactPhone').value,
+        contactWhatsApp: document.getElementById('contactWhatsApp').value,
+        contactEmail: document.getElementById('contactEmail').value,
+        contactHours: document.getElementById('contactHours').value,
+        contactAddress: document.getElementById('contactAddress').value,
+        contactMaps: document.getElementById('contactMaps').value,
+        floatingWhatsApp: document.getElementById('floatingWhatsApp').checked,
+        ruleDirectCode: document.getElementById('ruleDirectCode').checked,
+        ruleSingleFile: document.getElementById('ruleSingleFile').checked,
+        ruleFontAwesome: document.getElementById('ruleFontAwesome').checked,
+        ruleReadability: document.getElementById('ruleReadability').checked,
+        ruleResponsive: document.getElementById('ruleResponsive').checked,
+        ruleScrollAnim: document.getElementById('ruleScrollAnim').checked,
+        extraNotes: document.getElementById('extraNotes').value,
+        whyUs: Array.from(document.querySelectorAll('#whyUsList .why-card')).map(c => ({
+          title: c.querySelector('.why-title').value,
+          icon: c.querySelector('.why-icon').value,
+          desc: c.querySelector('.why-desc').value
+        })),
+        courses: Array.from(document.querySelectorAll('#coursesList .course-card')).map(c => ({
+          name: c.querySelector('.course-name').value,
+          price: c.querySelector('.course-price').value,
+          duration: c.querySelector('.course-duration').value,
+          cta: c.querySelector('.course-cta').value,
+          desc: c.querySelector('.course-desc').value
+        })),
+        faqs: Array.from(document.querySelectorAll('#faqList .faq-card')).map(c => ({
+          q: c.querySelector('.faq-q').value,
+          a: c.querySelector('.faq-a').value
+        })),
+        images: Array.from(document.querySelectorAll('#imagesList .img-slot-card')).map(c => ({
+          filename: c.querySelector('.slot-filename').value,
+          placement: c.querySelector('.slot-placement').value
+        }))
+      };
+    }
+
+    function applyState(s) {
+      if (s.brandName !== undefined) document.getElementById('brandName').value = s.brandName;
+      if (s.brandCategory) document.getElementById('brandCategory').value = s.brandCategory;
+      if (s.tagline !== undefined) document.getElementById('tagline').value = s.tagline;
+      if (typeof s.useLogoToggle === 'boolean') {
+        document.getElementById('useLogoToggle').checked = s.useLogoToggle;
+        toggleLogoBox();
+      }
+      if (s.logoFilename !== undefined) document.getElementById('logoFilename').value = s.logoFilename;
+      if (s.logoPlacement) document.getElementById('logoPlacement').value = s.logoPlacement;
+      if (s.heroBadge !== undefined) document.getElementById('heroBadge').value = s.heroBadge;
+      if (s.heroHeadline !== undefined) document.getElementById('heroHeadline').value = s.heroHeadline;
+      if (s.heroSubheadline !== undefined) document.getElementById('heroSubheadline').value = s.heroSubheadline;
+      if (s.heroSecondaryCta !== undefined) document.getElementById('heroSecondaryCta').value = s.heroSecondaryCta;
+      ['modStats', 'modTestimonials', 'modLeadForm', 'stickyHeader', 'glassHeader', 'footerNewsletter', 'floatingWhatsApp', 'ruleDirectCode', 'ruleSingleFile', 'ruleFontAwesome', 'ruleReadability', 'ruleResponsive', 'ruleScrollAnim'].forEach(k => {
+        if (typeof s[k] === 'boolean') document.getElementById(k).checked = s[k];
+      });
+      if (s.designStyle) document.getElementById('designStyle').value = s.designStyle;
+      if (s.fontPairing) document.getElementById('fontPairing').value = s.fontPairing;
+      if (s.primaryColor) { document.getElementById('primaryColorHex').value = s.primaryColor; document.getElementById('primaryColorPicker').value = s.primaryColor; }
+      if (s.secondaryColor) { document.getElementById('secondaryColorHex').value = s.secondaryColor; document.getElementById('secondaryColorPicker').value = s.secondaryColor; }
+      if (s.accentColor) { document.getElementById('accentColorHex').value = s.accentColor; document.getElementById('accentColorPicker').value = s.accentColor; }
+      if (s.navLinks !== undefined) document.getElementById('navLinks').value = s.navLinks;
+      if (s.headerCta !== undefined) document.getElementById('headerCta').value = s.headerCta;
+      if (s.footerBio !== undefined) document.getElementById('footerBio').value = s.footerBio;
+      if (s.footerCopyright !== undefined) document.getElementById('footerCopyright').value = s.footerCopyright;
+      if (s.footerSocials !== undefined) document.getElementById('footerSocials').value = s.footerSocials;
+      if (s.contactPhone !== undefined) document.getElementById('contactPhone').value = s.contactPhone;
+      if (s.contactWhatsApp !== undefined) document.getElementById('contactWhatsApp').value = s.contactWhatsApp;
+      if (s.contactEmail !== undefined) document.getElementById('contactEmail').value = s.contactEmail;
+      if (s.contactHours !== undefined) document.getElementById('contactHours').value = s.contactHours;
+      if (s.contactAddress !== undefined) document.getElementById('contactAddress').value = s.contactAddress;
+      if (s.contactMaps !== undefined) document.getElementById('contactMaps').value = s.contactMaps;
+      if (s.extraNotes !== undefined) document.getElementById('extraNotes').value = s.extraNotes;
+
+      if (Array.isArray(s.whyUs)) {
+        document.getElementById('whyUsList').innerHTML = '';
+        s.whyUs.forEach(w => addWhyCard(w.title, w.desc, w.icon));
+      }
+      if (Array.isArray(s.courses)) {
+        document.getElementById('coursesList').innerHTML = '';
+        s.courses.forEach(c => addCourseCard(c.name, c.price, c.duration, c.desc, c.cta));
+      }
+      if (Array.isArray(s.faqs)) {
+        document.getElementById('faqList').innerHTML = '';
+        s.faqs.forEach(f => addFaqItem(f.q, f.a));
+      }
+      if (Array.isArray(s.images)) {
+        document.getElementById('imagesList').innerHTML = '';
+        s.images.forEach(img => addImageSlot(img.filename, img.placement));
+      }
+      generatePrompt(false, true);
+    }
+
+    function savePreset() {
+      try {
+        localStorage.setItem('sws_builder_preset_v2', JSON.stringify(collectState()));
+        showToast('Full preset saved (including images, courses & FAQs)!');
+      } catch (e) {
+        showToast('Could not save preset.');
+      }
+    }
+
+    function loadPreset() {
+      try {
+        const raw = localStorage.getItem('sws_builder_preset_v2') || localStorage.getItem('sws_builder_preset_v1');
+        if (!raw) {
+          showToast('No saved preset found yet.');
+          return;
+        }
+        applyState(JSON.parse(raw));
+        showToast('Full preset loaded & prompt synced!');
+      } catch (e) {
+        showToast('Failed to load preset.');
+      }
+    }
+
+    function exportPresetJson() {
+      const state = collectState();
+      const brand = (state.brandName || 'SWS-Preset').replace(/[^a-zA-Z0-9]+/g, '-');
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${brand}-preset.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${a.download}`);
+    }
+
+    function importPresetJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          applyState(JSON.parse(ev.target.result));
+          showToast('Preset imported & prompt synced!');
+        } catch (err) {
+          showToast('Invalid JSON preset file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    // =========================================================================
+    // 6. 1,200+ SEARCHABLE PROMPT LIBRARY GENERATOR (#SWS-0001 TO #SWS-1200)
+    // =========================================================================
+    const categories = [
+      'Education / Coaching', 'E-commerce / Jewellery', 'Portfolio / Agency',
+      'SaaS Dashboard', 'Restaurant / Cafe', 'Clinic / Healthcare',
+      'Real Estate', 'Fitness', 'Blog / Media', 'Events'
+    ];
+    const styles = [
+      'Modern Glassmorphism', 'Minimalist Luxury', 'Bento Grid Pro',
+      'Editorial Bold', 'Clean Corporate SaaS', 'Soft Neumorphism',
+      'Dark Neon Studio', 'Warm Artisanal', 'High-Converting Funnel',
+      'Swiss Grid Minimal'
+    ];
+    const palettes = [
+      { p: '#065f46', s: '#0f172a', a: '#b8860b', name: 'Emerald & Gold' },
+      { p: '#1e3a8a', s: '#0f172a', a: '#f59e0b', name: 'Royal Navy & Amber' },
+      { p: '#18181b', s: '#27272a', a: '#d4af37', name: 'Obsidian & Champagne' },
+      { p: '#0f766e', s: '#134e4a', a: '#f97316', name: 'Medical Teal & Coral' },
+      { p: '#7c2d12', s: '#1c1917', a: '#eab308', name: 'Terracotta & Cream' },
+      { p: '#4c1d95', s: '#09090b', a: '#22d3ee', name: 'Deep Violet & Cyan' }
+    ];
+    const subNiches = [
+      'Flagship Launch', 'Conversion Landing', 'Interactive Portal',
+      'Lead Magnet Page', 'Showcase & Booking', 'Multi-Section Hub',
+      'Mobile-First Edition', 'Premium Membership', 'Direct WhatsApp Funnel',
+      'Modern Redesign', 'Interactive Catalog', 'Smart Dashboard UI'
+    ];
+
+    let allTemplates = [];
+    let filteredTemplates = [];
+    let activeCategory = 'All';
+    let displayLimit = 24;
+    let libraryInitialized = false;
+
+    function initLibrary() {
+      libraryInitialized = true;
+      allTemplates = [];
+      let count = 1;
+      for (let c = 0; c < categories.length; c++) {
+        for (let s = 0; s < styles.length; s++) {
+          for (let n = 0; n < subNiches.length; n++) {
+            const idStr = '#SWS-' + String(count).padStart(4, '0');
+            const pal = palettes[(count - 1) % palettes.length];
+            const cat = categories[c];
+            allTemplates.push({
+              id: idStr,
+              category: cat,
+              title: `${cat.split(' / ')[0]} — ${subNiches[n]}`,
+              style: styles[s],
+              palette: pal,
+              tagline: `Modern ${styles[s]} experience tailored for ${cat.toLowerCase()} excellence.`,
+              cta: cat.includes('E-commerce') ? 'Shop Collection' : cat.includes('Clinic') ? 'Book Appointment' : cat.includes('Restaurant') ? 'Reserve a Table' : 'Get Started Free'
+            });
+            count++;
+          }
+        }
+      }
+
+      const chipBox = document.getElementById('categoryChips');
+      chipBox.innerHTML = '';
+      ['All', ...categories].forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat;
+        btn.onclick = () => { activeCategory = cat; displayLimit = 24; renderChips(); filterLibrary(); };
+        btn.dataset.cat = cat;
+        chipBox.appendChild(btn);
+      });
+      renderChips();
+      filterLibrary();
+    }
+
+    function renderChips() {
+      document.querySelectorAll('#categoryChips button').forEach(btn => {
+        const isActive = btn.dataset.cat === activeCategory;
+        btn.className = isActive
+          ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-900 text-white shadow-sm transition'
+          : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+      });
+    }
+
+    function filterLibrary() {
+      const q = (document.getElementById('librarySearch').value || '').toLowerCase().trim();
+      filteredTemplates = allTemplates.filter(t => {
+        const catOk = activeCategory === 'All' || t.category === activeCategory;
+        const qOk = !q || t.id.toLowerCase().includes(q) || t.title.toLowerCase().includes(q) || t.style.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || t.palette.name.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      renderLibraryGrid();
+    }
+
+    function renderLibraryGrid() {
+      const grid = document.getElementById('libraryGrid');
+      const slice = filteredTemplates.slice(0, displayLimit);
+      document.getElementById('libraryCount').textContent = `Showing ${slice.length} of ${filteredTemplates.length.toLocaleString()} templates`;
+
+      grid.innerHTML = slice.map(t => `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-emerald-700/50 dark:hover:border-gold-500/40 transition flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-400">${escapeAttr(t.id)}</span>
+              <span class="text-[11px] font-semibold text-gold-700 dark:text-gold-400">${escapeAttr(t.style)}</span>
+            </div>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${escapeAttr(t.title)}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${escapeAttr(t.tagline)}</p>
+            <div class="flex items-center gap-1.5 pt-1">
+              <span class="w-4 h-4 rounded-full border border-slate-300 dark:border-slate-600" style="background:${t.palette.p}"></span>
+              <span class="w-4 h-4 rounded-full border border-slate-300 dark:border-slate-600" style="background:${t.palette.s}"></span>
+              <span class="w-4 h-4 rounded-full border border-slate-300 dark:border-slate-600" style="background:${t.palette.a}"></span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 ml-1">${escapeAttr(t.palette.name)}</span>
+            </div>
+          </div>
+          <button type="button" onclick="loadTemplateInBuilder('${t.id}')" class="w-full py-2 px-3 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-gold-400"></i>
+            Load in Builder
+          </button>
+        </div>
+      `).join('');
+
+      const hasMore = filteredTemplates.length > displayLimit;
+      document.getElementById('loadMoreBtn').classList.toggle('hidden', !hasMore);
+      document.getElementById('loadMoreBottomBtn').classList.toggle('hidden', !hasMore);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function loadMoreTemplates() {
+      displayLimit += 24;
+      renderLibraryGrid();
+    }
+
+    function loadTemplateInBuilder(id) {
+      const t = allTemplates.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('brandCategory').value = t.category;
+      document.getElementById('tagline').value = t.tagline;
+      document.getElementById('headerCta').value = t.cta;
+      document.getElementById('primaryColorHex').value = t.palette.p;
+      document.getElementById('primaryColorPicker').value = t.palette.p;
+      document.getElementById('secondaryColorHex').value = t.palette.s;
+      document.getElementById('secondaryColorPicker').value = t.palette.s;
+      document.getElementById('accentColorHex').value = t.palette.a;
+      document.getElementById('accentColorPicker').value = t.palette.a;
+      document.getElementById('extraNotes').value = `Base template: ${t.id} (${t.style} — ${t.palette.name}).`;
+      switchTab('builder');
+      generatePrompt(false, true);
+      showToast(`Loaded ${t.id} into Builder & synced!`);
+    }
+
+    // Boot application
+    seedDefaults();
+    generatePrompt(false, false);
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
