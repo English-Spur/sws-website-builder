@@ -357,6 +357,270 @@
           </div>
         </section>
 
+        <!-- SECTION 3B: Cards, Buttons, Gradients, Shapes & Hero Animations -->
+        <section class="builder-section bg-white dark:bg-slate-900 border-2 border-emerald-700/35 dark:border-gold-500/35 rounded-2xl shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-800 to-gold-600 text-white flex items-center justify-center font-bold text-xs">UI</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Cards, Buttons, Gradients, Shapes &amp; Hero FX</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Custom hover effects, shadows, multi-color gradients, media frames &amp; live preview</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180"></i>
+          </button>
+          <div class="accordion-content px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-5">
+
+            <!-- LIVE INTERACTIVE PREVIEW -->
+            <div id="uiPreviewStage" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 transition-all duration-300" style="background: linear-gradient(135deg, #065f46, #0f172a, #b8860b);">
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <!-- Sample Image Frame -->
+                <div id="previewFrameBox" class="w-20 h-20 shrink-0 flex items-center justify-center text-white font-bold text-xs overflow-hidden transition-all duration-300 bg-white/15 border-2 border-white/40" style="border-radius: 16px;">
+                  <span>FRAME</span>
+                </div>
+                <!-- Sample Card -->
+                <div id="previewCardBox" class="flex-1 w-full p-4 transition-all duration-300 cursor-pointer" style="background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:16px;">
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <div>
+                      <p class="text-[10px] font-bold uppercase tracking-wider opacity-70">Live Style Preview</p>
+                      <h3 class="text-sm font-extrabold">Sample Card Design</h3>
+                    </div>
+                    <span id="previewBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background:#065f46;">Pro</span>
+                  </div>
+                  <p class="text-[11px] opacity-80 mb-3">Hover over this card &amp; button to preview your exact style. Every change auto-syncs into the prompt!</p>
+                  <button type="button" id="previewBtn" class="px-4 py-2 text-xs font-bold transition-all duration-300">Sample Action Button →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1. MULTI-COLOR GRADIENTS -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-gold-400">Multi-Color Gradient Presets</h3>
+                <select id="gradientDirection" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] font-semibold">
+                  <option value="135deg Diagonal">135° Diagonal</option>
+                  <option value="90deg Horizontal">90° Horizontal</option>
+                  <option value="180deg Vertical">180° Vertical</option>
+                  <option value="Radial Spotlight">Radial Spotlight</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button type="button" onclick="applyGradientPreset('Emerald Gold Luxury', '#065f46', '#047857', '#d4af37')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-gold-500 text-left transition flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg shrink-0" style="background:linear-gradient(135deg,#065f46,#047857,#d4af37)"></span>
+                  <span class="text-[11px] font-bold truncate">Emerald → Gold</span>
+                </button>
+                <button type="button" onclick="applyGradientPreset('Royal Navy Cyan', '#1e3a8a', '#2563eb', '#22d3ee')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-gold-500 text-left transition flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg shrink-0" style="background:linear-gradient(135deg,#1e3a8a,#2563eb,#22d3ee)"></span>
+                  <span class="text-[11px] font-bold truncate">Navy → Cyan</span>
+                </button>
+                <button type="button" onclick="applyGradientPreset('Sunset Coral Gold', '#9a3412', '#ea580c', '#eab308')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-gold-500 text-left transition flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg shrink-0" style="background:linear-gradient(135deg,#9a3412,#ea580c,#eab308)"></span>
+                  <span class="text-[11px] font-bold truncate">Coral → Gold</span>
+                </button>
+                <button type="button" onclick="applyGradientPreset('Violet Magenta Glow', '#4c1d95', '#7c3aed', '#ec4899')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-gold-500 text-left transition flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg shrink-0" style="background:linear-gradient(135deg,#4c1d95,#7c3aed,#ec4899)"></span>
+                  <span class="text-[11px] font-bold truncate">Violet → Pink</span>
+                </button>
+                <button type="button" onclick="applyGradientPreset('Obsidian Champagne', '#09090b', '#27272a', '#d4af37')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-gold-500 text-left transition flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg shrink-0" style="background:linear-gradient(135deg,#09090b,#27272a,#d4af37)"></span>
+                  <span class="text-[11px] font-bold truncate">Obsidian → Gold</span>
+                </button>
+                <button type="button" onclick="applyGradientPreset('Teal Mint Fresh', '#115e59', '#0d9488', '#5eead4')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-gold-500 text-left transition flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg shrink-0" style="background:linear-gradient(135deg,#115e59,#0d9488,#5eead4)"></span>
+                  <span class="text-[11px] font-bold truncate">Teal → Mint</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Gradient Start</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="color" id="gradStartPicker" value="#065f46" oninput="document.getElementById('gradStartHex').value=this.value; updateUiPreview(); scheduleSync(true);" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
+                    <input type="text" id="gradStartHex" value="#065f46" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('gradStartPicker').value=this.value;} updateUiPreview(); scheduleSync(false);" class="w-full px-1.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[10px] font-mono">
+                  </div>
+                </div>
+                <div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Gradient Mid</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="color" id="gradMidPicker" value="#047857" oninput="document.getElementById('gradMidHex').value=this.value; updateUiPreview(); scheduleSync(true);" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
+                    <input type="text" id="gradMidHex" value="#047857" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('gradMidPicker').value=this.value;} updateUiPreview(); scheduleSync(false);" class="w-full px-1.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[10px] font-mono">
+                  </div>
+                </div>
+                <div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Gradient End</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="color" id="gradEndPicker" value="#d4af37" oninput="document.getElementById('gradEndHex').value=this.value; updateUiPreview(); scheduleSync(true);" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
+                    <input type="text" id="gradEndHex" value="#d4af37" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('gradEndPicker').value=this.value;} updateUiPreview(); scheduleSync(false);" class="w-full px-1.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[10px] font-mono">
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" id="gradientPresetName" value="Emerald Gold Luxury">
+            </div>
+
+            <!-- 2. CARD STYLING -->
+            <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-gold-400">Card Style, Shadow, Color &amp; Hover</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Card Surface Style</label>
+                  <select id="cardStyle" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="Elevated Clean Card (crisp white surface with subtle border)">Elevated Clean Card</option>
+                    <option value="Glassmorphism Frosted Card (semi-transparent blur + bright 1px border)">Glassmorphism Frosted</option>
+                    <option value="Soft Neumorphism (dual light/dark soft extruded shadow)">Soft Neumorphism</option>
+                    <option value="Neon / Brand Glow Border Card">Neon / Brand Glow Border</option>
+                    <option value="Gradient Top Accent Bar Card">Gradient Top Accent Bar</option>
+                    <option value="Bento Crisp Outline Card">Bento Crisp Outline</option>
+                    <option value="Editorial Flat Borderless Card">Editorial Flat</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Card Hover Effect</label>
+                  <select id="cardHover" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="Lift Up (-6px) + Deepened Shadow">Lift Up (-6px) + Shadow</option>
+                    <option value="Scale Pop (1.03x) smoothly">Scale Pop (1.03x)</option>
+                    <option value="Glowing Brand Border Pulse">Glowing Border Pulse</option>
+                    <option value="3D Perspective Tilt Hover">3D Perspective Tilt</option>
+                    <option value="Glossy Shine Sweep Overlay">Shine Sweep Overlay</option>
+                    <option value="Subtle Background Tint Shift">Background Tint Shift</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Card Corner Radius</label>
+                  <select id="cardRadius" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="16px (Modern Rounded)">Modern Rounded (16px)</option>
+                    <option value="24px (Soft Pill Card)">Soft Pill (24px)</option>
+                    <option value="8px (Subtle Executive)">Subtle Executive (8px)</option>
+                    <option value="0px (Sharp Editorial)">Sharp Editorial (0px)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Card Shadow Depth</label>
+                  <select id="cardShadow" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="Medium Ambient Shadow">Medium Ambient</option>
+                    <option value="Soft Subtle Shadow">Soft Subtle</option>
+                    <option value="Deep 3D Floating Shadow">Deep 3D Float</option>
+                    <option value="Colored Brand Glow Shadow">Colored Brand Glow</option>
+                    <option value="None (Flat)">None (Flat)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Card BG</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="color" id="cardBgPicker" value="#ffffff" oninput="document.getElementById('cardBgHex').value=this.value; updateUiPreview(); scheduleSync(true);" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
+                    <input type="text" id="cardBgHex" value="#ffffff" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('cardBgPicker').value=this.value;} updateUiPreview(); scheduleSync(false);" class="w-full px-1.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[10px] font-mono">
+                  </div>
+                </div>
+                <div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Card Border</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="color" id="cardBorderPicker" value="#cbd5e1" oninput="document.getElementById('cardBorderHex').value=this.value; updateUiPreview(); scheduleSync(true);" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
+                    <input type="text" id="cardBorderHex" value="#cbd5e1" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('cardBorderPicker').value=this.value;} updateUiPreview(); scheduleSync(false);" class="w-full px-1.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[10px] font-mono">
+                  </div>
+                </div>
+                <div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Hover Accent</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="color" id="cardHoverAccentPicker" value="#d4af37" oninput="document.getElementById('cardHoverAccentHex').value=this.value; updateUiPreview(); scheduleSync(true);" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
+                    <input type="text" id="cardHoverAccentHex" value="#d4af37" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('cardHoverAccentPicker').value=this.value;} updateUiPreview(); scheduleSync(false);" class="w-full px-1.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[10px] font-mono">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. BUTTON STYLING -->
+            <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-gold-400">Button Style, Shape, Color &amp; Hover</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Button Style</label>
+                  <select id="btnStyle" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="Multi-Color Gradient Fill">Multi-Color Gradient</option>
+                    <option value="Solid High-Contrast Fill">Solid Fill</option>
+                    <option value="Glassmorphism Outline Button">Glass Outline</option>
+                    <option value="3D Tactile Pop Button (bottom bevel)">3D Tactile Pop</option>
+                    <option value="Neon Glow Border Button">Neon Glow Border</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Button Shape</label>
+                  <select id="btnShape" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="12px (Rounded Modern)">Rounded Modern</option>
+                    <option value="999px (Full Pill)">Full Pill</option>
+                    <option value="6px (Soft Square)">Soft Square</option>
+                    <option value="0px (Sharp Executive)">Sharp Executive</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Button Hover Effect</label>
+                  <select id="btnHover" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="Lift + Shadow Expansion">Lift + Shadow</option>
+                    <option value="Shine Sweep Shimmer">Shine Sweep</option>
+                    <option value="Gradient Direction Reverse">Gradient Reverse</option>
+                    <option value="Scale Bounce (1.05x)">Scale Bounce</option>
+                    <option value="Arrow Slide Right">Arrow Slide</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Button BG</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="color" id="btnBgPicker" value="#065f46" oninput="document.getElementById('btnBgHex').value=this.value; updateUiPreview(); scheduleSync(true);" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
+                    <input type="text" id="btnBgHex" value="#065f46" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('btnBgPicker').value=this.value;} updateUiPreview(); scheduleSync(false);" class="w-full px-1.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[10px] font-mono">
+                  </div>
+                </div>
+                <div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Button Text</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="color" id="btnTextPicker" value="#ffffff" oninput="document.getElementById('btnTextHex').value=this.value; updateUiPreview(); scheduleSync(true);" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
+                    <input type="text" id="btnTextHex" value="#ffffff" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('btnTextPicker').value=this.value;} updateUiPreview(); scheduleSync(false);" class="w-full px-1.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[10px] font-mono">
+                  </div>
+                </div>
+                <div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Hover BG</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="color" id="btnHoverBgPicker" value="#b8860b" oninput="document.getElementById('btnHoverBgHex').value=this.value; updateUiPreview(); scheduleSync(true);" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
+                    <input type="text" id="btnHoverBgHex" value="#b8860b" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('btnHoverBgPicker').value=this.value;} updateUiPreview(); scheduleSync(false);" class="w-full px-1.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[10px] font-mono">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. HERO ANIMATIONS & IMAGE FRAME SHAPES -->
+            <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-gold-400">Hero Animations &amp; Media Frame / Shape</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Hero Animation Style</label>
+                  <select id="heroAnimation" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="Fade & Slide Up Staggered Reveal">Fade &amp; Slide Up Reveal</option>
+                    <option value="Floating 3D Badges & Gentle Bobbing Elements">Floating Elements</option>
+                    <option value="Animated Multi-Color Gradient Mesh Background">Animated Gradient Mesh</option>
+                    <option value="Ambient Bokeh / Glowing Particle Orbs">Bokeh / Particle Glow</option>
+                    <option value="Kinetic Typewriter Highlight Headline">Typewriter Headline</option>
+                    <option value="Parallax Depth Scroll Effect">Parallax Scroll Depth</option>
+                    <option value="Minimal Crisp Instant Load">Minimal Static</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Image / Media Frame Shape</label>
+                  <select id="mediaFrameShape" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <option value="Rounded Card Frame (16px radius + shadow)">Rounded Card Frame</option>
+                    <option value="Arch / Dome Window Frame (top fully rounded)">Arch / Dome Frame</option>
+                    <option value="Organic Liquid Blob Mask">Organic Blob Shape</option>
+                    <option value="Circle Ring Avatar Frame">Circle Ring Frame</option>
+                    <option value="Double Gold Luxury Border Frame">Double Gold Border Frame</option>
+                    <option value="Tilted Polaroid Photo Frame">Tilted Polaroid Frame</option>
+                    <option value="Diagonal Polygon Cut Frame">Diagonal Cut Shape</option>
+                    <option value="Glass Browser / Device Mockup Frame">Glass Mockup Frame</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- SECTION 4: Header & Footer Configuration -->
         <section class="builder-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
           <button type="button" onclick="toggleSection(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
@@ -632,11 +896,17 @@
           </div>
 
           <div class="p-4 space-y-3">
-            <!-- Manual Re-Generate Button (always works even if Live Sync is OFF) -->
-            <button type="button" onclick="generatePrompt(true, true)" class="btn-gold w-full py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition transform active:scale-[0.98]">
-              <i data-lucide="sparkles" class="w-5 h-5"></i>
-              <span>Generate Final AI Prompt</span>
-            </button>
+            <!-- Primary Actions: Generate + Live Full Website Preview -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="generatePrompt(true, true)" class="btn-gold w-full py-3 px-3 rounded-xl font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition transform active:scale-[0.98]">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Generate Prompt</span>
+              </button>
+              <button type="button" onclick="openLivePreview()" class="w-full py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 border border-emerald-500/40 transition transform active:scale-[0.98]">
+                <i data-lucide="eye" class="w-4 h-4 text-gold-400"></i>
+                <span>Live Preview</span>
+              </button>
+            </div>
 
             <!-- Output Textarea -->
             <textarea id="promptOutput" readonly placeholder="Your compiled prompt will appear here..." class="prompt-code w-full h-[380px] sm:h-[440px] p-4 rounded-xl border border-slate-800 bg-slate-950 text-emerald-100 text-xs leading-relaxed resize-y focus:outline-none focus:ring-2 focus:ring-gold-500/60"></textarea>
@@ -692,6 +962,62 @@
       </div>
     </div>
   </main>
+
+  <!-- FULL WEBSITE LIVE PREVIEW MODAL -->
+  <div id="livePreviewModal" class="fixed inset-0 z-[120] bg-slate-950/85 backdrop-blur-sm hidden flex-col">
+    <div class="h-14 px-3 sm:px-5 bg-emerald-950 border-b border-emerald-800/70 text-white flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <div class="truncate">
+          <h3 class="text-xs sm:text-sm font-extrabold truncate">Live Full Website Preview</h3>
+          <p class="text-[10px] text-emerald-200/80 hidden sm:block">Rendered instantly from your Builder settings &amp; uploaded images</p>
+        </div>
+      </div>
+
+      <!-- Viewport Switcher -->
+      <div class="flex items-center bg-emerald-900/70 p-1 rounded-xl border border-emerald-700/60">
+        <button type="button" id="vpDesktopBtn" onclick="setPreviewViewport('desktop')" title="Desktop View" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-gold-500 text-emerald-950 flex items-center gap-1 transition">
+          <i data-lucide="monitor" class="w-3.5 h-3.5"></i><span class="hidden md:inline">Desktop</span>
+        </button>
+        <button type="button" id="vpTabletBtn" onclick="setPreviewViewport('tablet')" title="Tablet View" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-100 hover:text-white flex items-center gap-1 transition">
+          <i data-lucide="tablet" class="w-3.5 h-3.5"></i><span class="hidden md:inline">Tablet</span>
+        </button>
+        <button type="button" id="vpMobileBtn" onclick="setPreviewViewport('mobile')" title="Mobile View" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-100 hover:text-white flex items-center gap-1 transition">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i><span class="hidden md:inline">Mobile</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="refreshLivePreview()" title="Refresh Preview" class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold flex items-center gap-1 transition">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-gold-400"></i>
+          <span class="hidden sm:inline">Refresh</span>
+        </button>
+        <button type="button" onclick="downloadGeneratedWebsite()" title="Download index.html with exact local filenames" class="px-2.5 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-emerald-950 text-xs font-extrabold flex items-center gap-1 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">index.html</span>
+        </button>
+        <button type="button" onclick="closeLivePreview()" title="Close Preview" class="p-1.5 rounded-lg bg-red-600/90 hover:bg-red-600 text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick-Jump Section Navigation Bar -->
+    <div id="previewJumpBar" class="px-3 sm:px-5 py-2 bg-slate-900 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto shrink-0">
+      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Jump to:</span>
+      <button type="button" onclick="jumpPreviewSection('hero', this)" class="pv-jump-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-gold-500 text-emerald-950 shrink-0 transition">Home</button>
+      <button type="button" onclick="jumpPreviewSection('why-us', this)" class="pv-jump-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 shrink-0 transition">Why Us</button>
+      <button type="button" onclick="jumpPreviewSection('courses', this)" class="pv-jump-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 shrink-0 transition">Courses</button>
+      <button type="button" onclick="jumpPreviewSection('gallery', this)" class="pv-jump-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 shrink-0 transition">Gallery</button>
+      <button type="button" onclick="jumpPreviewSection('testimonials', this)" class="pv-jump-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 shrink-0 transition">Testimonials</button>
+      <button type="button" onclick="jumpPreviewSection('faq', this)" class="pv-jump-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 shrink-0 transition">FAQ</button>
+      <button type="button" onclick="jumpPreviewSection('contact', this)" class="pv-jump-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 shrink-0 transition">Contact</button>
+    </div>
+
+    <div class="flex-1 bg-slate-900/95 p-2 sm:p-4 flex justify-center overflow-auto">
+      <iframe id="livePreviewFrame" title="SWS Live Website Preview" class="w-full h-full bg-white rounded-xl shadow-2xl border border-slate-700 transition-all duration-300" style="max-width: 100%; min-height: 100%;"></iframe>
+    </div>
+  </div>
 
   <!-- RESET CONFIRM MODAL (no browser confirm()) -->
   <div id="resetModal" class="fixed inset-0 z-[110] bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
@@ -1160,6 +1486,26 @@
 
       const style = document.getElementById('designStyle').value;
       const fonts = document.getElementById('fontPairing').value;
+      const gradName = document.getElementById('gradientPresetName').value.trim();
+      const gradDir = document.getElementById('gradientDirection').value;
+      const gradStart = document.getElementById('gradStartHex').value.trim();
+      const gradMid = document.getElementById('gradMidHex').value.trim();
+      const gradEnd = document.getElementById('gradEndHex').value.trim();
+      const cardStyle = document.getElementById('cardStyle').value;
+      const cardHover = document.getElementById('cardHover').value;
+      const cardRadius = document.getElementById('cardRadius').value;
+      const cardShadow = document.getElementById('cardShadow').value;
+      const cardBg = document.getElementById('cardBgHex').value.trim();
+      const cardBorder = document.getElementById('cardBorderHex').value.trim();
+      const cardHoverAccent = document.getElementById('cardHoverAccentHex').value.trim();
+      const btnStyle = document.getElementById('btnStyle').value;
+      const btnShape = document.getElementById('btnShape').value;
+      const btnHover = document.getElementById('btnHover').value;
+      const btnBg = document.getElementById('btnBgHex').value.trim();
+      const btnText = document.getElementById('btnTextHex').value.trim();
+      const btnHoverBg = document.getElementById('btnHoverBgHex').value.trim();
+      const heroAnimation = document.getElementById('heroAnimation').value;
+      const mediaFrameShape = document.getElementById('mediaFrameShape').value;
       const primary = document.getElementById('primaryColorHex').value.trim();
       const secondary = document.getElementById('secondaryColorHex').value.trim();
       const accent = document.getElementById('accentColorHex').value.trim();
@@ -1262,7 +1608,21 @@ ${logoBlock}
 - Primary Color: ${primary}
 - Secondary Color: ${secondary}
 - Accent Color: ${accent}
+- Multi-Color Gradient Theme: ${gradName} (${gradDir}) -> [${gradStart} -> ${gradMid} -> ${gradEnd}]
 - Google Fonts: ${fonts}
+- HERO ANIMATION STYLE: ${heroAnimation}
+- IMAGE / MEDIA FRAME & SHAPE: ${mediaFrameShape}
+- CARD CUSTOMIZATION:
+  * Style: ${cardStyle}
+  * Corner Radius: ${cardRadius}
+  * Shadow Depth: ${cardShadow}
+  * Hover Effect: ${cardHover}
+  * Colors: Background ${cardBg} | Border ${cardBorder} | Hover Accent ${cardHoverAccent}
+- BUTTON CUSTOMIZATION:
+  * Style: ${btnStyle}
+  * Shape / Radius: ${btnShape}
+  * Hover Effect: ${btnHover}
+  * Colors: Background ${btnBg} | Text ${btnText} | Hover Background ${btnHoverBg}
 
 ====================================================================
 4. HEADER & FOOTER ARCHITECTURE
@@ -1434,6 +1794,26 @@ ${extraNotes ? '- Extra Instructions: ' + extraNotes : ''}`;
         primaryColor: document.getElementById('primaryColorHex').value,
         secondaryColor: document.getElementById('secondaryColorHex').value,
         accentColor: document.getElementById('accentColorHex').value,
+        gradientPresetName: document.getElementById('gradientPresetName').value,
+        gradientDirection: document.getElementById('gradientDirection').value,
+        gradStart: document.getElementById('gradStartHex').value,
+        gradMid: document.getElementById('gradMidHex').value,
+        gradEnd: document.getElementById('gradEndHex').value,
+        cardStyle: document.getElementById('cardStyle').value,
+        cardHover: document.getElementById('cardHover').value,
+        cardRadius: document.getElementById('cardRadius').value,
+        cardShadow: document.getElementById('cardShadow').value,
+        cardBg: document.getElementById('cardBgHex').value,
+        cardBorder: document.getElementById('cardBorderHex').value,
+        cardHoverAccent: document.getElementById('cardHoverAccentHex').value,
+        btnStyle: document.getElementById('btnStyle').value,
+        btnShape: document.getElementById('btnShape').value,
+        btnHover: document.getElementById('btnHover').value,
+        btnBg: document.getElementById('btnBgHex').value,
+        btnText: document.getElementById('btnTextHex').value,
+        btnHoverBg: document.getElementById('btnHoverBgHex').value,
+        heroAnimation: document.getElementById('heroAnimation').value,
+        mediaFrameShape: document.getElementById('mediaFrameShape').value,
         navLinks: document.getElementById('navLinks').value,
         headerCta: document.getElementById('headerCta').value,
         stickyHeader: document.getElementById('stickyHeader').checked,
@@ -1501,6 +1881,21 @@ ${extraNotes ? '- Extra Instructions: ' + extraNotes : ''}`;
       if (s.primaryColor) { document.getElementById('primaryColorHex').value = s.primaryColor; document.getElementById('primaryColorPicker').value = s.primaryColor; }
       if (s.secondaryColor) { document.getElementById('secondaryColorHex').value = s.secondaryColor; document.getElementById('secondaryColorPicker').value = s.secondaryColor; }
       if (s.accentColor) { document.getElementById('accentColorHex').value = s.accentColor; document.getElementById('accentColorPicker').value = s.accentColor; }
+      if (s.gradientPresetName !== undefined) document.getElementById('gradientPresetName').value = s.gradientPresetName;
+      if (s.gradientDirection) document.getElementById('gradientDirection').value = s.gradientDirection;
+      if (s.gradStart) { document.getElementById('gradStartHex').value = s.gradStart; document.getElementById('gradStartPicker').value = s.gradStart; }
+      if (s.gradMid) { document.getElementById('gradMidHex').value = s.gradMid; document.getElementById('gradMidPicker').value = s.gradMid; }
+      if (s.gradEnd) { document.getElementById('gradEndHex').value = s.gradEnd; document.getElementById('gradEndPicker').value = s.gradEnd; }
+      ['cardStyle','cardHover','cardRadius','cardShadow','btnStyle','btnShape','btnHover','heroAnimation','mediaFrameShape'].forEach(k => {
+        if (s[k]) document.getElementById(k).value = s[k];
+      });
+      if (s.cardBg) { document.getElementById('cardBgHex').value = s.cardBg; document.getElementById('cardBgPicker').value = s.cardBg; }
+      if (s.cardBorder) { document.getElementById('cardBorderHex').value = s.cardBorder; document.getElementById('cardBorderPicker').value = s.cardBorder; }
+      if (s.cardHoverAccent) { document.getElementById('cardHoverAccentHex').value = s.cardHoverAccent; document.getElementById('cardHoverAccentPicker').value = s.cardHoverAccent; }
+      if (s.btnBg) { document.getElementById('btnBgHex').value = s.btnBg; document.getElementById('btnBgPicker').value = s.btnBg; }
+      if (s.btnText) { document.getElementById('btnTextHex').value = s.btnText; document.getElementById('btnTextPicker').value = s.btnText; }
+      if (s.btnHoverBg) { document.getElementById('btnHoverBgHex').value = s.btnHoverBg; document.getElementById('btnHoverBgPicker').value = s.btnHoverBg; }
+      updateUiPreview();
       if (s.navLinks !== undefined) document.getElementById('navLinks').value = s.navLinks;
       if (s.headerCta !== undefined) document.getElementById('headerCta').value = s.headerCta;
       if (s.footerBio !== undefined) document.getElementById('footerBio').value = s.footerBio;
@@ -1736,8 +2131,694 @@ ${extraNotes ? '- Extra Instructions: ' + extraNotes : ''}`;
       showToast(`Loaded ${t.id} into Builder & synced!`);
     }
 
+    // =========================================================================
+    // 3B. LIVE UI PREVIEW (CARDS, BUTTONS, GRADIENTS, FRAMES & HOVER)
+    // =========================================================================
+    function applyGradientPreset(name, c1, c2, c3) {
+      document.getElementById('gradientPresetName').value = name;
+      document.getElementById('gradStartHex').value = c1;
+      document.getElementById('gradStartPicker').value = c1;
+      document.getElementById('gradMidHex').value = c2;
+      document.getElementById('gradMidPicker').value = c2;
+      document.getElementById('gradEndHex').value = c3;
+      document.getElementById('gradEndPicker').value = c3;
+      updateUiPreview();
+      generatePrompt(false, true);
+      showToast('Gradient applied: ' + name);
+    }
+
+    function updateUiPreview() {
+      const stage = document.getElementById('uiPreviewStage');
+      const card = document.getElementById('previewCardBox');
+      const btn = document.getElementById('previewBtn');
+      const frame = document.getElementById('previewFrameBox');
+      const badge = document.getElementById('previewBadge');
+      if (!stage || !card || !btn || !frame) return;
+
+      const g1 = document.getElementById('gradStartHex').value.trim() || '#065f46';
+      const g2 = document.getElementById('gradMidHex').value.trim() || '#047857';
+      const g3 = document.getElementById('gradEndHex').value.trim() || '#d4af37';
+      const dirVal = document.getElementById('gradientDirection').value;
+      const gradCss = dirVal.includes('Radial')
+        ? `radial-gradient(circle at top left, ${g1}, ${g2}, ${g3})`
+        : `linear-gradient(${dirVal.includes('90deg') ? '90deg' : dirVal.includes('180deg') ? '180deg' : '135deg'}, ${g1}, ${g2}, ${g3})`;
+      stage.style.background = gradCss;
+
+      // Card styling
+      const cStyle = document.getElementById('cardStyle').value;
+      const cRadius = document.getElementById('cardRadius').value.split(' ')[0];
+      const cShadow = document.getElementById('cardShadow').value;
+      const cBg = document.getElementById('cardBgHex').value.trim() || '#ffffff';
+      const cBorder = document.getElementById('cardBorderHex').value.trim() || '#cbd5e1';
+      const cAccent = document.getElementById('cardHoverAccentHex').value.trim() || '#d4af37';
+
+      card.style.borderRadius = cRadius;
+      card.style.borderTop = '';
+      card.style.backdropFilter = '';
+      if (cStyle.includes('Glassmorphism')) {
+        card.style.background = 'rgba(255,255,255,0.18)';
+        card.style.color = '#ffffff';
+        card.style.border = `1px solid rgba(255,255,255,0.45)`;
+        card.style.backdropFilter = 'blur(12px)';
+      } else if (cStyle.includes('Gradient Top Accent')) {
+        card.style.background = cBg;
+        card.style.color = isDarkHex(cBg) ? '#f8fafc' : '#0f172a';
+        card.style.border = `1px solid ${cBorder}`;
+        card.style.borderTop = `4px solid ${g3}`;
+      } else if (cStyle.includes('Neon')) {
+        card.style.background = isDarkHex(cBg) ? cBg : '#0f172a';
+        card.style.color = '#f8fafc';
+        card.style.border = `1.5px solid ${cAccent}`;
+      } else {
+        card.style.background = cBg;
+        card.style.color = isDarkHex(cBg) ? '#f8fafc' : '#0f172a';
+        card.style.border = `1px solid ${cBorder}`;
+      }
+
+      if (cShadow.includes('Deep 3D')) card.style.boxShadow = '0 22px 38px rgba(0,0,0,0.35)';
+      else if (cShadow.includes('Colored Brand')) card.style.boxShadow = `0 12px 28px ${cAccent}66`;
+      else if (cShadow.includes('Soft')) card.style.boxShadow = '0 6px 16px rgba(0,0,0,0.12)';
+      else if (cShadow.includes('None')) card.style.boxShadow = 'none';
+      else card.style.boxShadow = '0 12px 26px rgba(0,0,0,0.22)';
+
+      badge.style.background = g1;
+
+      // Button styling
+      const bStyle = document.getElementById('btnStyle').value;
+      const bShape = document.getElementById('btnShape').value.split(' ')[0];
+      const bBg = document.getElementById('btnBgHex').value.trim() || '#065f46';
+      const bText = document.getElementById('btnTextHex').value.trim() || '#ffffff';
+      const bHoverBg = document.getElementById('btnHoverBgHex').value.trim() || '#b8860b';
+
+      btn.style.borderRadius = bShape;
+      btn.style.color = bText;
+      btn.style.border = 'none';
+      btn.style.boxShadow = 'none';
+      if (bStyle.includes('Gradient')) {
+        btn.style.background = `linear-gradient(135deg, ${bBg}, ${bHoverBg})`;
+      } else if (bStyle.includes('Glass Outline')) {
+        btn.style.background = 'rgba(255,255,255,0.14)';
+        btn.style.border = `1.5px solid ${bHoverBg}`;
+      } else if (bStyle.includes('3D Tactile')) {
+        btn.style.background = bBg;
+        btn.style.boxShadow = `0 4px 0 ${bHoverBg}`;
+      } else if (bStyle.includes('Neon Glow')) {
+        btn.style.background = '#09090b';
+        btn.style.border = `1.5px solid ${bHoverBg}`;
+        btn.style.boxShadow = `0 0 14px ${bHoverBg}88`;
+      } else {
+        btn.style.background = bBg;
+      }
+
+      // Frame / shape styling
+      const fShape = document.getElementById('mediaFrameShape').value;
+      frame.style.clipPath = '';
+      frame.style.transform = '';
+      frame.style.border = '2px solid rgba(255,255,255,0.65)';
+      frame.style.boxShadow = 'none';
+      if (fShape.includes('Circle')) frame.style.borderRadius = '999px';
+      else if (fShape.includes('Arch')) frame.style.borderRadius = '999px 999px 10px 10px';
+      else if (fShape.includes('Blob')) frame.style.borderRadius = '60% 40% 30% 70% / 60% 30% 70% 40%';
+      else if (fShape.includes('Double Gold')) {
+        frame.style.borderRadius = '14px';
+        frame.style.border = '3px double #d4af37';
+      } else if (fShape.includes('Polaroid')) {
+        frame.style.borderRadius = '4px';
+        frame.style.border = '5px solid #ffffff';
+        frame.style.transform = 'rotate(-5deg)';
+        frame.style.boxShadow = '0 10px 20px rgba(0,0,0,0.28)';
+      } else if (fShape.includes('Diagonal Cut')) {
+        frame.style.borderRadius = '6px';
+        frame.style.clipPath = 'polygon(14% 0, 100% 0, 86% 100%, 0 100%)';
+      } else {
+        frame.style.borderRadius = '16px';
+      }
+    }
+
+    function isDarkHex(hex) {
+      const h = hex.replace('#', '');
+      if (h.length !== 6) return false;
+      const r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+      return (r*299 + g*587 + b*114) / 1000 < 140;
+    }
+
+    // Interactive hover feedback on the sample preview card & button
+    const prevCard = document.getElementById('previewCardBox');
+    const prevBtn = document.getElementById('previewBtn');
+    prevCard.addEventListener('mouseenter', () => {
+      const h = document.getElementById('cardHover').value;
+      const acc = document.getElementById('cardHoverAccentHex').value.trim() || '#d4af37';
+      if (h.includes('Scale')) prevCard.style.transform = 'scale(1.03)';
+      else if (h.includes('Tilt')) prevCard.style.transform = 'perspective(600px) rotateX(3deg) rotateY(-4deg)';
+      else if (h.includes('Lift')) prevCard.style.transform = 'translateY(-5px)';
+      if (h.includes('Glowing Border')) prevCard.style.borderColor = acc;
+    });
+    prevCard.addEventListener('mouseleave', () => {
+      prevCard.style.transform = '';
+      updateUiPreview();
+    });
+    prevBtn.addEventListener('mouseenter', () => {
+      const bh = document.getElementById('btnHover').value;
+      const bHoverBg = document.getElementById('btnHoverBgHex').value.trim() || '#b8860b';
+      const bBg = document.getElementById('btnBgHex').value.trim() || '#065f46';
+      if (bh.includes('Scale')) prevBtn.style.transform = 'scale(1.06)';
+      else if (bh.includes('Lift')) prevBtn.style.transform = 'translateY(-2px)';
+      if (bh.includes('Reverse')) prevBtn.style.background = `linear-gradient(135deg, ${bHoverBg}, ${bBg})`;
+    });
+    prevBtn.addEventListener('mouseleave', () => {
+      prevBtn.style.transform = '';
+      updateUiPreview();
+    });
+
+    // Trigger live preview update on any UI selector change
+    ['gradientDirection','cardStyle','cardHover','cardRadius','cardShadow','btnStyle','btnShape','btnHover','heroAnimation','mediaFrameShape'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', () => { updateUiPreview(); scheduleSync(true); });
+    });
+
+    // =========================================================================
+    // 7. FULL WEBSITE LIVE PREVIEW & ONE-CLICK index.html EXPORT
+    // =========================================================================
+    function escHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildWebsiteHtml(forDownload = false) {
+      const brand = document.getElementById('brandName').value.trim() || 'My Brand';
+      const tagline = document.getElementById('tagline').value.trim();
+      const useLogo = document.getElementById('useLogoToggle').checked;
+      const logoName = document.getElementById('logoFilename').value.trim() || 'logo.png';
+      const logoPrevImg = document.getElementById('logoPreview');
+      const logoDataSrc = (!forDownload && logoPrevImg && logoPrevImg.src && !logoPrevImg.classList.contains('hidden')) ? logoPrevImg.src : logoName;
+
+      const heroBadge = document.getElementById('heroBadge').value.trim();
+      const heroHeadline = document.getElementById('heroHeadline').value.trim() || brand;
+      const heroSubheadline = document.getElementById('heroSubheadline').value.trim() || tagline;
+      const heroSecondaryCta = document.getElementById('heroSecondaryCta').value.trim() || 'Learn More';
+      const headerCta = document.getElementById('headerCta').value.trim() || 'Get Started';
+      const modStats = document.getElementById('modStats').checked;
+      const modTestimonials = document.getElementById('modTestimonials').checked;
+      const modLeadForm = document.getElementById('modLeadForm').checked;
+
+      const primary = document.getElementById('primaryColorHex').value.trim() || '#065f46';
+      const secondary = document.getElementById('secondaryColorHex').value.trim() || '#0f172a';
+      const accent = document.getElementById('accentColorHex').value.trim() || '#b8860b';
+
+      const gStart = document.getElementById('gradStartHex').value.trim() || primary;
+      const gMid = document.getElementById('gradMidHex').value.trim() || secondary;
+      const gEnd = document.getElementById('gradEndHex').value.trim() || accent;
+      const gDir = document.getElementById('gradientDirection').value;
+      const heroGrad = gDir.includes('Radial')
+        ? `radial-gradient(circle at top left, ${gStart}, ${gMid}, ${gEnd})`
+        : `linear-gradient(${gDir.includes('90deg') ? '90deg' : gDir.includes('180deg') ? '180deg' : '135deg'}, ${gStart}, ${gMid}, ${gEnd})`;
+
+      const cardStyle = document.getElementById('cardStyle').value;
+      const cardHover = document.getElementById('cardHover').value;
+      const cardRadius = document.getElementById('cardRadius').value.split(' ')[0] || '16px';
+      const cardShadow = document.getElementById('cardShadow').value;
+      const cardBg = document.getElementById('cardBgHex').value.trim() || '#ffffff';
+      const cardBorder = document.getElementById('cardBorderHex').value.trim() || '#cbd5e1';
+      const cardHoverAccent = document.getElementById('cardHoverAccentHex').value.trim() || '#d4af37';
+
+      const btnStyle = document.getElementById('btnStyle').value;
+      const btnShape = document.getElementById('btnShape').value.split(' ')[0] || '12px';
+      const btnHover = document.getElementById('btnHover').value;
+      const btnBg = document.getElementById('btnBgHex').value.trim() || primary;
+      const btnText = document.getElementById('btnTextHex').value.trim() || '#ffffff';
+      const btnHoverBg = document.getElementById('btnHoverBgHex').value.trim() || accent;
+
+      const heroAnim = document.getElementById('heroAnimation').value;
+      const frameShape = document.getElementById('mediaFrameShape').value;
+
+      const sticky = document.getElementById('stickyHeader').checked;
+      const glass = document.getElementById('glassHeader').checked;
+      const newsletter = document.getElementById('footerNewsletter').checked;
+      const navLinks = document.getElementById('navLinks').value.split(',').map(s => s.trim()).filter(Boolean);
+      const footerBio = document.getElementById('footerBio').value.trim();
+      const copyright = document.getElementById('footerCopyright').value.trim();
+      const socials = document.getElementById('footerSocials').value.split(',').map(s => s.trim()).filter(Boolean);
+
+      const phone = document.getElementById('contactPhone').value.trim();
+      const wa = document.getElementById('contactWhatsApp').value.trim();
+      const waClean = wa.replace(/[^0-9]/g, '');
+      const email = document.getElementById('contactEmail').value.trim();
+      const hours = document.getElementById('contactHours').value.trim();
+      const address = document.getElementById('contactAddress').value.trim();
+      const maps = document.getElementById('contactMaps').value.trim();
+      const floatWa = document.getElementById('floatingWhatsApp').checked;
+
+      // Dynamic data
+      const whyList = Array.from(document.querySelectorAll('#whyUsList .why-card')).map(c => ({
+        title: c.querySelector('.why-title').value.trim(),
+        icon: c.querySelector('.why-icon').value.trim() || 'fa-solid fa-star',
+        desc: c.querySelector('.why-desc').value.trim()
+      })).filter(x => x.title);
+
+      const courseList = Array.from(document.querySelectorAll('#coursesList .course-card')).map(c => ({
+        name: c.querySelector('.course-name').value.trim(),
+        price: c.querySelector('.course-price').value.trim(),
+        duration: c.querySelector('.course-duration').value.trim(),
+        cta: c.querySelector('.course-cta').value.trim() || 'Enroll Now',
+        desc: c.querySelector('.course-desc').value.trim()
+      })).filter(x => x.name);
+
+      const faqList = Array.from(document.querySelectorAll('#faqList .faq-card')).map(c => ({
+        q: c.querySelector('.faq-q').value.trim(),
+        a: c.querySelector('.faq-a').value.trim()
+      })).filter(x => x.q);
+
+      const imgList = Array.from(document.querySelectorAll('#imagesList .img-slot-card')).map(c => {
+        const fname = c.querySelector('.slot-filename').value.trim();
+        const placement = c.querySelector('.slot-placement').value.trim() || 'Gallery';
+        const prev = c.querySelector('img[id$="_prev"]');
+        const hasData = !forDownload && prev && prev.src && !prev.classList.contains('hidden');
+        return { fname, placement, src: hasData ? prev.src : fname, hasData };
+      }).filter(x => x.fname || x.hasData);
+
+      const heroImg = imgList.find(i => i.placement.toLowerCase().includes('hero')) || imgList[0];
+
+      // Computed card CSS
+      let cardBgCss = cardBg;
+      let cardTextCss = isDarkHex(cardBg) ? '#f8fafc' : '#0f172a';
+      let cardBorderCss = `1px solid ${cardBorder}`;
+      let cardExtraCss = '';
+      if (cardStyle.includes('Glassmorphism')) {
+        cardBgCss = 'rgba(255,255,255,0.78)';
+        cardTextCss = '#0f172a';
+        cardExtraCss = 'backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);';
+      } else if (cardStyle.includes('Gradient Top Accent')) {
+        cardExtraCss = `border-top: 4px solid ${gEnd};`;
+      } else if (cardStyle.includes('Neon')) {
+        cardBgCss = '#0f172a';
+        cardTextCss = '#f8fafc';
+        cardBorderCss = `1.5px solid ${cardHoverAccent}`;
+      }
+      const shadowCss = cardShadow.includes('Deep 3D') ? '0 22px 40px rgba(0,0,0,0.22)'
+        : cardShadow.includes('Colored Brand') ? `0 12px 28px ${cardHoverAccent}44`
+        : cardShadow.includes('Soft') ? '0 6px 18px rgba(0,0,0,0.08)'
+        : cardShadow.includes('None') ? 'none'
+        : '0 12px 28px rgba(0,0,0,0.12)';
+
+      const cardHoverCss = cardHover.includes('Scale') ? 'transform: scale(1.03);'
+        : cardHover.includes('Tilt') ? 'transform: perspective(700px) rotateX(2deg) rotateY(-3deg) translateY(-4px);'
+        : cardHover.includes('Lift') ? 'transform: translateY(-6px);'
+        : 'transform: translateY(-3px);';
+
+      // Computed button CSS
+      let btnBgCss = btnStyle.includes('Gradient') ? `linear-gradient(135deg, ${btnBg}, ${btnHoverBg})`
+        : btnStyle.includes('Glass Outline') ? 'rgba(255,255,255,0.15)'
+        : btnStyle.includes('Neon Glow') ? '#09090b'
+        : btnBg;
+      let btnBorderCss = (btnStyle.includes('Glass Outline') || btnStyle.includes('Neon Glow')) ? `1.5px solid ${btnHoverBg}` : 'none';
+      let btnShadowCss = btnStyle.includes('3D Tactile') ? `0 4px 0 ${btnHoverBg}` : btnStyle.includes('Neon Glow') ? `0 0 16px ${btnHoverBg}88` : '0 8px 20px rgba(0,0,0,0.18)';
+      let btnHoverCss = btnHover.includes('Scale') ? 'transform: scale(1.05);'
+        : btnHover.includes('Reverse') ? `background: linear-gradient(135deg, ${btnHoverBg}, ${btnBg}); transform: translateY(-2px);`
+        : 'transform: translateY(-2px); filter: brightness(1.06);';
+
+      // Media frame shape CSS
+      let frameCss = 'border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.28); border: 2px solid rgba(255,255,255,0.35);';
+      if (frameShape.includes('Circle')) frameCss = 'border-radius: 9999px; aspect-ratio: 1/1; overflow: hidden; border: 4px solid rgba(255,255,255,0.65); box-shadow: 0 18px 40px rgba(0,0,0,0.28);';
+      else if (frameShape.includes('Arch')) frameCss = 'border-radius: 9999px 9999px 16px 16px; overflow: hidden; border: 3px solid rgba(255,255,255,0.55); box-shadow: 0 18px 40px rgba(0,0,0,0.28);';
+      else if (frameShape.includes('Blob')) frameCss = 'border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.28);';
+      else if (frameShape.includes('Double Gold')) frameCss = 'border-radius: 16px; overflow: hidden; border: 5px double #d4af37; box-shadow: 0 18px 40px rgba(0,0,0,0.28);';
+      else if (frameShape.includes('Polaroid')) frameCss = 'border-radius: 6px; overflow: hidden; border: 10px solid #ffffff; transform: rotate(-2.5deg); box-shadow: 0 20px 40px rgba(0,0,0,0.35);';
+      else if (frameShape.includes('Diagonal Cut')) frameCss = 'border-radius: 8px; overflow: hidden; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);';
+
+      const heroAnimCss = heroAnim.includes('Floating')
+        ? '@keyframes swsFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } } .hero-media { animation: swsFloat 4s ease-in-out infinite; }'
+        : heroAnim.includes('Fade')
+        ? '@keyframes swsUp { from { opacity:0; transform: translateY(20px);} to { opacity:1; transform: translateY(0);} } .hero-anim { animation: swsUp 0.75s ease-out both; }'
+        : '';
+
+      const logoHtml = useLogo
+        ? `<img src="${escHtml(logoDataSrc)}" alt="${escHtml(brand)} Logo" style="height:40px;width:auto;border-radius:8px;object-fit:contain;">`
+        : `<span style="width:36px;height:36px;border-radius:10px;background:${gEnd};color:${secondary};display:inline-flex;align-items:center;justify-content:center;font-weight:800;">${escHtml(brand.charAt(0).toUpperCase())}</span>`;
+
+      const socialIconMap = { facebook:'fa-facebook-f', youtube:'fa-youtube', instagram:'fa-instagram', linkedin:'fa-linkedin-in', twitter:'fa-x-twitter', whatsapp:'fa-whatsapp' };
+
+      const galleryCards = imgList.map(img => `
+        <div class="sws-card" style="padding:14px;">
+          <div style="${frameCss} max-height:240px;">
+            ${img.hasData || forDownload
+              ? `<img src="${escHtml(img.src)}" alt="${escHtml(img.placement)}" style="width:100%;height:220px;object-fit:cover;display:block;">`
+              : `<div style="height:200px;background:${heroGrad};display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:16px;text-align:center;">
+                   <i class="fa-solid fa-image" style="font-size:28px;opacity:0.8;margin-bottom:8px;"></i>
+                   <span style="font-size:12px;font-weight:700;">${escHtml(img.fname)}</span>
+                   <span style="font-size:10px;opacity:0.8;">${escHtml(img.placement)}</span>
+                 </div>`}
+          </div>
+          <div style="padding:12px 4px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:13px;">${escHtml(img.placement)}</strong>
+            <code style="font-size:10px;opacity:0.65;">${escHtml(img.fname)}</code>
+          </div>
+        </div>
+      `).join('');
+
+      const navHtml = navLinks.map(l => {
+        const lower = l.toLowerCase();
+        const href = lower.includes('why') ? '#why-us' : lower.includes('course') || lower.includes('service') ? '#courses' : lower.includes('faq') ? '#faq' : lower.includes('contact') ? '#contact' : lower.includes('testi') ? '#testimonials' : '#hero';
+        return `<a href="${href}" style="color:#fff;text-decoration:none;font-size:13px;font-weight:600;opacity:0.9;">${escHtml(l)}</a>`;
+      }).join('');
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escHtml(brand)} — ${escHtml(tagline)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif; line-height: 1.7; background: #f8fafc; color: #0f172a; }
+    h1, h2, h3 { line-height: 1.25; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header { ${sticky ? 'position:sticky;top:0;z-index:50;' : ''} background:${glass ? 'rgba(6,44,34,0.88)' : secondary}; ${glass ? 'backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);' : ''} border-bottom:1px solid rgba(255,255,255,0.12); }
+    .nav-inner { height:70px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .nav-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+    .sws-btn { background:${btnBgCss}; color:${btnText}; border:${btnBorderCss}; border-radius:${btnShape}; box-shadow:${btnShadowCss}; padding:12px 24px; font-weight:700; font-size:14px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all 0.25s ease; }
+    .sws-btn:hover { ${btnHoverCss} }
+    .sws-btn-ghost { background:rgba(255,255,255,0.14); color:#fff; border:1.5px solid rgba(255,255,255,0.45); border-radius:${btnShape}; padding:12px 24px; font-weight:700; font-size:14px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all 0.25s ease; }
+    .sws-btn-ghost:hover { background:rgba(255,255,255,0.24); }
+    .sws-card { background:${cardBgCss}; color:${cardTextCss}; border:${cardBorderCss}; border-radius:${cardRadius}; box-shadow:${shadowCss}; padding:28px; transition:all 0.28s ease; ${cardExtraCss} }
+    .sws-card:hover { ${cardHoverCss} border-color:${cardHoverAccent}; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px; }
+    section, #hero { scroll-margin-top: 78px; transition: box-shadow 0.4s ease; }
+    section { padding:68px 0; }
+    .nav-links a { transition: all 0.2s ease; padding: 6px 10px; border-radius: 8px; }
+    .nav-links a:hover, .nav-links a.active-nav { color: ${gEnd} !important; background: rgba(255,255,255,0.12); opacity: 1 !important; }
+    @keyframes swsSectionFlash {
+      0% { box-shadow: inset 0 0 0 0 rgba(212,175,55,0.0); }
+      30% { box-shadow: inset 0 0 0 4px rgba(212,175,55,0.75); }
+      100% { box-shadow: inset 0 0 0 0 rgba(212,175,55,0.0); }
+    }
+    .sws-section-highlight { animation: swsSectionFlash 1.2s ease-out; }
+    .faq-item { border:1px solid #e2e8f0; border-radius:14px; background:#fff; margin-bottom:12px; overflow:hidden; }
+    .faq-q { width:100%; text-align:left; background:none; border:none; padding:18px 22px; font-size:15px; font-weight:700; cursor:pointer; display:flex; justify-content:space-between; align-items:center; color:#0f172a; }
+    .faq-a { display:none; padding:0 22px 18px; color:#475569; font-size:14px; }
+    .faq-item.open .faq-a { display:block; }
+    .faq-item.open .faq-ico { transform:rotate(180deg); }
+    .wa-float { position:fixed; bottom:22px; right:22px; width:56px; height:56px; border-radius:999px; background:#22c55e; color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 12px 28px rgba(34,197,94,0.45); text-decoration:none; z-index:80; }
+    .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#022c22; color:#fff; padding:12px 22px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:0.25s; z-index:90; }
+    .toast.show { opacity:1; }
+    @media (max-width:768px) { .nav-links { display:none; } .hero-grid { grid-template-columns:1fr !important; } }
+    ${heroAnimCss}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#hero" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;">
+        ${logoHtml}
+        <div>
+          <div style="font-weight:800;font-size:16px;line-height:1.1;">${escHtml(brand)}</div>
+          <div style="font-size:10px;opacity:0.78;">${escHtml(tagline).slice(0, 38)}</div>
+        </div>
+      </a>
+      <nav class="nav-links">${navHtml}</nav>
+      <a href="#contact" class="sws-btn" style="padding:9px 18px;font-size:12px;">${escHtml(headerCta)}</a>
+    </div>
+  </header>
+
+  <section id="hero" style="background:${heroGrad};color:#fff;padding:74px 0;">
+    <div class="container hero-grid" style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;">
+      <div class="hero-anim">
+        <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.3);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:18px;">
+          <i class="fa-solid fa-sparkles" style="color:${gEnd};"></i> ${escHtml(heroBadge || 'Featured')}
+        </span>
+        <h1 style="font-size:clamp(30px,4.5vw,48px);font-weight:800;margin-bottom:16px;">${escHtml(heroHeadline)}</h1>
+        <p style="font-size:16px;opacity:0.92;margin-bottom:26px;max-width:560px;">${escHtml(heroSubheadline)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="#contact" class="sws-btn">${escHtml(headerCta)} <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#courses" class="sws-btn-ghost">${escHtml(heroSecondaryCta)}</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div style="${frameCss}">
+          ${heroImg && (heroImg.hasData || forDownload)
+            ? `<img src="${escHtml(heroImg.src)}" alt="${escHtml(brand)}" style="width:100%;max-height:360px;object-fit:cover;display:block;">`
+            : `<div style="height:300px;background:rgba(255,255,255,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
+                 <i class="fa-solid fa-image" style="font-size:48px;opacity:0.85;margin-bottom:12px;"></i>
+                 <div style="font-weight:700;">${heroImg ? escHtml(heroImg.fname) : 'hero-banner.jpg'}</div>
+                 <div style="font-size:12px;opacity:0.8;">Upload an image in Section 09 to preview it here live!</div>
+               </div>`}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  ${modStats ? `<div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:28px 0;">
+    <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;text-align:center;">
+      <div><div style="font-size:28px;font-weight:800;color:${primary};">2,500+</div><div style="font-size:12px;color:#64748b;font-weight:600;">Happy Learners</div></div>
+      <div><div style="font-size:28px;font-weight:800;color:${primary};">98%</div><div style="font-size:12px;color:#64748b;font-weight:600;">Satisfaction Rate</div></div>
+      <div><div style="font-size:28px;font-weight:800;color:${primary};">50+</div><div style="font-size:12px;color:#64748b;font-weight:600;">Live Batches</div></div>
+      <div><div style="font-size:28px;font-weight:800;color:${primary};">4.9★</div><div style="font-size:12px;color:#64748b;font-weight:600;">Average Rating</div></div>
+    </div>
+  </div>` : ''}
+
+  <section id="why-us">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:40px;">
+        <h2 style="font-size:30px;font-weight:800;color:${secondary};">Why Choose ${escHtml(brand)}</h2>
+        <p style="color:#64748b;margin-top:8px;">Designed for real results with practical mentorship &amp; support.</p>
+      </div>
+      <div class="grid-3">
+        ${whyList.map(w => `
+          <div class="sws-card">
+            <div style="width:48px;height:48px;border-radius:12px;background:${primary}18;color:${primary};display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;">
+              <i class="${escHtml(w.icon.startsWith('fa') ? w.icon : 'fa-solid fa-award')}"></i>
+            </div>
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">${escHtml(w.title)}</h3>
+            <p style="font-size:14px;opacity:0.82;">${escHtml(w.desc)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" style="background:#f1f5f9;">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:40px;">
+        <h2 style="font-size:30px;font-weight:800;color:${secondary};">Our Programs &amp; Services</h2>
+        <p style="color:#64748b;margin-top:8px;">Pick the plan that matches your goal and start today.</p>
+      </div>
+      <div class="grid-2">
+        ${courseList.map(c => `
+          <div class="sws-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+                <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:${accent}22;color:${accent};">${escHtml(c.duration || 'Flexible')}</span>
+                <strong style="font-size:22px;color:${primary};">${escHtml(c.price || 'Contact')}</strong>
+              </div>
+              <h3 style="font-size:20px;font-weight:800;margin-bottom:8px;">${escHtml(c.name)}</h3>
+              <p style="font-size:14px;opacity:0.84;">${escHtml(c.desc)}</p>
+            </div>
+            <a href="#contact" class="sws-btn" style="justify-content:center;">${escHtml(c.cta)} <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  ${imgList.length ? `<section id="gallery">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:36px;">
+        <h2 style="font-size:28px;font-weight:800;color:${secondary};">Uploaded Media &amp; Gallery (${imgList.length})</h2>
+        <p style="color:#64748b;margin-top:6px;">Showing your exact local image assets inside your selected frame shape.</p>
+      </div>
+      <div class="grid-3">${galleryCards}</div>
+    </div>
+  </section>` : ''}
+
+  ${modTestimonials ? `<section id="testimonials" style="background:#f1f5f9;">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:36px;">
+        <h2 style="font-size:28px;font-weight:800;color:${secondary};">What People Say</h2>
+      </div>
+      <div class="grid-3">
+        <div class="sws-card"><p style="font-size:14px;margin-bottom:14px;">"My confidence improved completely within weeks. The bilingual guidance made every concept effortless."</p><strong>— Ananya Das</strong></div>
+        <div class="sws-card"><p style="font-size:14px;margin-bottom:14px;">"Super practical sessions, clear feedback, and real career value. Highly recommended!"</p><strong>— Sourav Ghosh</strong></div>
+        <div class="sws-card"><p style="font-size:14px;margin-bottom:14px;">"Best structured learning experience with friendly mentorship and modern tools."</p><strong>— Priya Mondal</strong></div>
+      </div>
+    </div>
+  </section>` : ''}
+
+  <section id="faq">
+    <div class="container" style="max-width:820px;">
+      <div style="text-align:center;margin-bottom:36px;">
+        <h2 style="font-size:28px;font-weight:800;color:${secondary};">Frequently Asked Questions</h2>
+      </div>
+      ${faqList.map((f, idx) => `
+        <div class="faq-item ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>${escHtml(f.q)}</span>
+            <i class="fa-solid fa-chevron-down faq-ico" style="transition:0.2s;color:${primary};"></i>
+          </button>
+          <div class="faq-a">${escHtml(f.a)}</div>
+        </div>
+      `).join('')}
+    </div>
+  </section>
+
+  <section id="contact" style="background:${secondary};color:#fff;">
+    <div class="container grid-2">
+      <div>
+        <h2 style="font-size:30px;font-weight:800;margin-bottom:12px;">Get in Touch</h2>
+        <p style="opacity:0.84;margin-bottom:24px;">${escHtml(footerBio)}</p>
+        <div style="display:grid;gap:12px;font-size:14px;">
+          <div><i class="fa-solid fa-phone" style="color:${gEnd};width:22px;"></i> ${escHtml(phone)}</div>
+          <div><i class="fa-solid fa-envelope" style="color:${gEnd};width:22px;"></i> ${escHtml(email)}</div>
+          <div><i class="fa-solid fa-clock" style="color:${gEnd};width:22px;"></i> ${escHtml(hours)}</div>
+          <div><i class="fa-solid fa-location-dot" style="color:${gEnd};width:22px;"></i> ${escHtml(address)}</div>
+          ${maps ? `<a href="${escHtml(maps)}" target="_blank" style="color:${gEnd};font-weight:700;text-decoration:none;"><i class="fa-solid fa-map-location-dot" style="width:22px;"></i> Open in Google Maps →</a>` : ''}
+        </div>
+      </div>
+      ${modLeadForm ? `<form onsubmit="event.preventDefault();document.getElementById('pvToast').classList.add('show');setTimeout(()=>document.getElementById('pvToast').classList.remove('show'),2500);this.reset();" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:18px;padding:24px;display:grid;gap:12px;">
+        <h3 style="font-size:18px;font-weight:700;">Send a Quick Inquiry</h3>
+        <input required type="text" placeholder="Your Full Name" style="padding:12px 14px;border-radius:10px;border:none;font-size:14px;">
+        <input required type="tel" placeholder="Phone / WhatsApp Number" style="padding:12px 14px;border-radius:10px;border:none;font-size:14px;">
+        <textarea rows="3" placeholder="How can we help you?" style="padding:12px 14px;border-radius:10px;border:none;font-size:14px;"></textarea>
+        <button type="submit" class="sws-btn" style="justify-content:center;">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      </form>` : ''}
+    </div>
+  </section>
+
+  <footer style="background:#020617;color:#cbd5e1;padding:28px 0;font-size:13px;">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+      <div>${escHtml(copyright)}</div>
+      <div style="display:flex;gap:12px;">
+        ${socials.map(s => {
+          const ic = socialIconMap[s.toLowerCase()] || 'fa-globe';
+          const prefix = socialIconMap[s.toLowerCase()] ? 'fa-brands' : 'fa-solid';
+          return `<a href="#contact" title="${escHtml(s)}" style="color:#fff;width:34px;height:34px;border-radius:999px;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;"><i class="${prefix} ${ic}"></i></a>`;
+        }).join('')}
+      </div>
+      ${newsletter ? `<form onsubmit="event.preventDefault();document.getElementById('pvToast').classList.add('show');setTimeout(()=>document.getElementById('pvToast').classList.remove('show'),2500);this.reset();" style="display:flex;gap:6px;">
+        <input type="email" required placeholder="Your email..." style="padding:7px 12px;border-radius:8px;border:none;font-size:12px;">
+        <button type="submit" class="sws-btn" style="padding:7px 14px;font-size:12px;">Subscribe</button>
+      </form>` : ''}
+    </div>
+  </footer>
+
+  ${floatWa && waClean ? `<a class="wa-float" href="https://wa.me/${escHtml(waClean)}" target="_blank" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
+  <div id="pvToast" class="toast">Thanks! Your request has been received.</div>
+  <script>
+    function swsNavigateTo(id) {
+      var target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.classList.remove('sws-section-highlight');
+      void target.offsetWidth;
+      target.classList.add('sws-section-highlight');
+      document.querySelectorAll('.nav-links a').forEach(function(a) {
+        a.classList.toggle('active-nav', a.getAttribute('href') === '#' + id);
+      });
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var href = link.getAttribute('href') || '';
+        if (href.length > 1) {
+          var targetId = href.slice(1);
+          if (document.getElementById(targetId)) {
+            e.preventDefault();
+            swsNavigateTo(targetId);
+          }
+        }
+      });
+    });
+    window.addEventListener('message', function(ev) {
+      if (ev.data && ev.data.type === 'SWS_JUMP' && ev.data.sectionId) {
+        swsNavigateTo(ev.data.sectionId);
+      }
+    });
+    // Auto-highlight active nav link while scrolling
+    var swsSections = Array.from(document.querySelectorAll('section[id], #hero'));
+    window.addEventListener('scroll', function() {
+      var pos = window.scrollY + 120;
+      var current = 'hero';
+      swsSections.forEach(function(sec) {
+        if (sec.offsetTop <= pos) current = sec.id;
+      });
+      document.querySelectorAll('.nav-links a').forEach(function(a) {
+        a.classList.toggle('active-nav', a.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function openLivePreview() {
+      const modal = document.getElementById('livePreviewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshLivePreview();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function jumpPreviewSection(sectionId, btnEl) {
+      document.querySelectorAll('.pv-jump-btn').forEach(b => {
+        b.className = 'pv-jump-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 shrink-0 transition';
+      });
+      if (btnEl) {
+        btnEl.className = 'pv-jump-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-gold-500 text-emerald-950 shrink-0 transition';
+      }
+      const frame = document.getElementById('livePreviewFrame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'SWS_JUMP', sectionId }, '*');
+      }
+    }
+
+    function closeLivePreview() {
+      const modal = document.getElementById('livePreviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function refreshLivePreview() {
+      const frame = document.getElementById('livePreviewFrame');
+      frame.srcdoc = buildWebsiteHtml(false);
+    }
+
+    function setPreviewViewport(mode) {
+      const frame = document.getElementById('livePreviewFrame');
+      const d = document.getElementById('vpDesktopBtn');
+      const t = document.getElementById('vpTabletBtn');
+      const m = document.getElementById('vpMobileBtn');
+      const activeCls = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-gold-500 text-emerald-950 flex items-center gap-1 transition';
+      const idleCls = 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-100 hover:text-white flex items-center gap-1 transition';
+      d.className = mode === 'desktop' ? activeCls : idleCls;
+      t.className = mode === 'tablet' ? activeCls : idleCls;
+      m.className = mode === 'mobile' ? activeCls : idleCls;
+      frame.style.maxWidth = mode === 'mobile' ? '390px' : mode === 'tablet' ? '768px' : '100%';
+    }
+
+    function downloadGeneratedWebsite() {
+      const code = buildWebsiteHtml(true);
+      const blob = new Blob([code], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded live preview as index.html!');
+    }
+
     // Boot application
     seedDefaults();
+    updateUiPreview();
     generatePrompt(false, false);
     if (window.lucide) lucide.createIcons();
   </script>
